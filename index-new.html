@@ -1,0 +1,253 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d18">
+<title>CODD FRAME AI Ultimate Studio</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="brand">CODD FRAME <span>AI</span></div>
+    <p>FREE ULTIMATE CREATIVE PRODUCTION STUDIO</p>
+  </div>
+  <button onclick="showHome()">Dashboard</button>
+</header>
+
+<main>
+
+<section class="hero">
+  <h1>Create Beyond Imagination.</h1>
+  <p>Your complete creative production workspace.</p>
+  <button onclick="document.getElementById('engines').scrollIntoView({behavior:'smooth'})">
+    Explore Studio ↓
+  </button>
+</section>
+
+<h2>Creative Production Engines</h2>
+<p class="subtitle">Choose an engine to start your project.</p>
+
+<section id="engines" class="grid">
+
+  <div class="card" onclick="openEngine('Story Generator')">
+    <div class="emoji">📖</div>
+    <h3>Story Engine</h3>
+    <p>Build stories, screenplays and emotional endings.</p>
+  </div>
+
+  <div class="card" onclick="openEngine('Character Creator')">
+    <div class="emoji">🧑‍🚀</div>
+    <h3>Character Engine</h3>
+    <p>Create detailed character profiles and consistency rules.</p>
+  </div>
+
+  <div class="card" onclick="openEngine('Scene & Prompt Builder')">
+    <div class="emoji">🎞️</div>
+    <h3>Scene Engine</h3>
+    <p>Plan cinematic scenes and camera directions.</p>
+  </div>
+
+  <div class="card" onclick="openEngine('Image Engine')">
+    <div class="emoji">🎨</div>
+    <h3>Image Engine</h3>
+    <p>Prepare detailed visual generation prompts.</p>
+  </div>
+
+  <div class="card" onclick="openEngine('Video Engine')">
+    <div class="emoji">🎬</div>
+    <h3>Video Engine</h3>
+    <p>Prepare cinematic video production prompts.</p>
+  </div>
+
+  <div class="card" onclick="openEngine('Voice Engine')">
+    <div class="emoji">🎙️</div>
+    <h3>Voice Engine</h3>
+    <p>Prepare narration and dialogue direction.</p>
+  </div>
+
+  <div class="card" onclick="openEngine('Sound Engine')">
+    <div class="emoji">🎵</div>
+    <h3>Sound Engine</h3>
+    <p>Design background music and sound effects.</p>
+  </div>
+
+</section>
+
+<section id="workspace" class="panel">
+
+  <button onclick="showHome()">← Dashboard</button>
+
+  <h2 id="engineTitle">Creative Workspace</h2>
+  <p class="subtitle">Enter your idea and configure your production.</p>
+
+  <label>Project Name</label>
+  <input id="projectName" placeholder="Enter project name">
+
+  <label>Creative Idea</label>
+  <textarea id="idea" placeholder="Describe your story, character, scene or video idea..."></textarea>
+
+  <label>Production Style</label>
+  <select id="style">
+    <option>3D Cinematic Animation</option>
+    <option>Cinematic Realistic</option>
+    <option>Pixar Inspired 3D</option>
+    <option>Documentary</option>
+    <option>Horror Mystery</option>
+    <option>Fantasy</option>
+    <option>Emotional Storytelling</option>
+  </select>
+
+  <button onclick="generatePrompt()">Generate</button>
+
+  <div class="panel">
+    <h3>Studio Output</h3>
+    <div id="result">Your creative output will appear here.</div>
+    <button onclick="copyResult()">Copy Output</button>
+    <button onclick="downloadOutput()">Download TXT</button>
+  </div>
+
+  <div class="panel">
+    <h3>Save Project</h3>
+    <button onclick="saveProject()">Save Current Project</button>
+  </div>
+
+</section>
+
+<section class="panel">
+  <h2>Project Library</h2>
+  <p class="subtitle">Your saved projects in this browser.</p>
+  <button onclick="showProjects()">Load Project Library</button>
+  <div id="projects"></div>
+</section>
+
+</main>
+
+<footer>
+  CODD FRAME AI © 2026 | Free Creative Studio
+</footer>
+
+<script src="script.js"></script>
+
+<script>
+let currentEngine = "Story Generator";
+
+function openEngine(name) {
+  currentEngine = name;
+  document.getElementById("engineTitle").textContent = name;
+  document.getElementById("workspace").style.display = "block";
+  document.getElementById("engines").style.display = "none";
+  document.getElementById("result").textContent =
+    "Your creative output will appear here.";
+  document.getElementById("workspace").scrollIntoView({behavior:"smooth"});
+}
+
+function showHome() {
+  document.getElementById("workspace").style.display = "none";
+  document.getElementById("engines").style.display = "grid";
+  document.getElementById("engines").scrollIntoView({behavior:"smooth"});
+}
+
+function generatePrompt() {
+  const idea = document.getElementById("idea").value;
+  const style = document.getElementById("style").value;
+  const name = document.getElementById("projectName").value;
+
+  const output = CoddFrame.generate(
+    currentEngine, idea, style, name
+  );
+
+  document.getElementById("result").textContent = output;
+}
+
+function copyResult() {
+  const output = document.getElementById("result").textContent;
+
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(output)
+      .then(() => alert("Output copied!"))
+      .catch(() => alert("Select and copy the output manually."));
+  } else {
+    alert("Select the output text and press Ctrl+C.");
+  }
+}
+
+function downloadOutput() {
+  const output = document.getElementById("result").textContent;
+  const blob = new Blob([output], {type:"text/plain"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "codd-frame-output.txt";
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function saveProject() {
+  const name = document.getElementById("projectName").value.trim();
+  const idea = document.getElementById("idea").value.trim();
+  const output = document.getElementById("result").textContent;
+
+  if (!name || !idea) {
+    alert("Enter project name and idea first.");
+    return;
+  }
+
+  CoddFrame.save(name, idea, currentEngine, output);
+  alert("Project saved successfully!");
+}
+
+function showProjects() {
+  const projects = CoddFrame.getProjects();
+  const container = document.getElementById("projects");
+
+  container.textContent = "";
+
+  if (!projects.length) {
+    container.textContent = "No saved projects yet.";
+    return;
+  }
+
+  projects.forEach(project => {
+    const item = document.createElement("div");
+    item.className = "panel";
+
+    const title = document.createElement("h3");
+    title.textContent = project.name;
+
+    const engine = document.createElement("p");
+    engine.textContent = project.engine;
+
+    const load = document.createElement("button");
+    load.textContent = "Load Project";
+    load.onclick = () => {
+      document.getElementById("projectName").value = project.name;
+      document.getElementById("idea").value = project.idea;
+      document.getElementById("result").textContent = project.output;
+      currentEngine = project.engine;
+      document.getElementById("engineTitle").textContent = currentEngine;
+      document.getElementById("workspace").style.display = "block";
+      document.getElementById("engines").style.display = "none";
+      document.getElementById("workspace").scrollIntoView();
+    };
+
+    const remove = document.createElement("button");
+    remove.textContent = "Delete";
+    remove.onclick = () => {
+      if (confirm("Delete this project?")) {
+        CoddFrame.deleteProject(project.id);
+        showProjects();
+      }
+    };
+
+    item.append(title, engine, load, remove);
+    container.appendChild(item);
+  });
+}
+</script>
+
+</body>
+</html>
