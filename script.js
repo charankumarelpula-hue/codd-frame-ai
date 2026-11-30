@@ -471,7 +471,8 @@ document.querySelectorAll("details.tool").forEach(function(item){
    {symbol:"♫",name:"sound",label:"Sound"},
    {symbol:"▶",name:"video",label:"Video"},
    {symbol:"✦",name:"prompt",label:"Production prompt"},
-   {symbol:"▣",name:"export",label:"Video export"}
+   {symbol:"▣",name:"export",label:"Video export"},
+   {symbol:"✧",name:"chatgpt",label:"ChatGPT assistant"}
   ];
   var iconData=toolIcons[index]||{symbol:"✧",name:"creative"};
   card.querySelector(".tool-icon").textContent=iconData.symbol;
@@ -715,8 +716,8 @@ async function vcExport(){
 
 
 async function vcAiRequest(path,options){
- var base=document.getElementById("vcBackend").value.trim().replace(/\/$/,"");
- var token=document.getElementById("vcAppToken").value.trim();
+ var base=(document.getElementById("vcBackend").value||document.getElementById("cfChatBackend")?.value||"").trim().replace(/\/$/,"");
+ var token=(document.getElementById("vcAppToken").value||document.getElementById("cfChatToken")?.value||"").trim();
  if(!base||!token)throw new Error("Enter the Cloudflare Worker URL and App Access Token first.");
  var response=await fetch(base+path,Object.assign({headers:{"Content-Type":"application/json","X-App-Token":token}},options||{}));
  var data=await response.json().catch(function(){return {};});
@@ -761,6 +762,7 @@ async function vcGenerateAI(){
     await vcWait(5000);tries++;
     status=await vcAiRequest("/api/status?request_id="+encodeURIComponent(job.request_id),{method:"GET"});
     if(status.status==="COMPLETED")break;
+    if(status.status==="FAILED"||status.status==="ERROR"||status.status==="CANCELLED")throw new Error("Scene "+(i+1)+" failed in the video service: "+(status.error||status.status));
     vcSetStatus("Generating scene "+(i+1)+"/"+vcScenes.length+" · "+(status.status||"IN QUEUE")+" · please keep this page open.");
    }
    if(!status||status.status!=="COMPLETED")throw new Error("Scene "+(i+1)+" is taking too long. Try again later.");
@@ -791,4 +793,25 @@ function studioOpenVideo(event){
  var cards=document.querySelectorAll("#toolDashboard .tool-card");if(cards[7])cards[7].click();
  document.querySelectorAll(".sidebar-link").forEach(function(x){x.classList.remove("active");});
  var link=document.querySelector('.sidebar-link[href="#create"]');if(link)link.classList.add("active");
+}
+
+
+/* CHATGPT CREATIVE ASSISTANT — uses the secure Cloudflare Worker proxy */
+async function cfSendChat(){
+ var input=document.getElementById("cfChatInput");
+ var status=document.getElementById("cfChatStatus");
+ var button=document.getElementById("cfChatSend");
+ var message=input.value.trim();
+ if(!message){status.textContent="Type a message first.";return;}
+ button.disabled=true;status.textContent="ChatGPT is thinking...";
+ try{
+  var result=await vcAiRequest("/api/chat",{method:"POST",body:JSON.stringify({
+   message:message,
+   language:document.getElementById("cfChatLanguage").value,
+   task:document.getElementById("cfChatTask").value
+  })});
+  status.textContent=result.reply||"The AI returned an empty response.";
+ }catch(error){
+  status.textContent="ChatGPT connection error: "+error.message;
+ }finally{button.disabled=false;}
 }
