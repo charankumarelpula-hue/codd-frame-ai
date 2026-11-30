@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#f5f7ff">
 <title>CODD FRAME AI Studio</title>
 
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 
 </head>
 
@@ -249,7 +249,7 @@
    <div class="arrow">⌄</div>
   </summary>
   <div class="content">
-   <div class="video-creator-note"><strong>How this works:</strong> Automatic mode reads each story beat and suggests a camera angle, camera movement, lighting and sound design. Manual mode lets you choose the camera angle, movement and sound direction separately for every scene. Add your own scene images or video clips. Sound controls create a sound plan only; actual sound effects, music and AI video footage are not generated or mixed into the export yet.</div>
+   <div class="video-creator-note"><strong>AI VIDEO ENGINE:</strong> Generate real text-to-video clips for every scene with WAN 2.7 through a secure server connection. Generated clips can include model-created background audio. You must first deploy the included Cloudflare Worker and add your fal API key there. Video generation uses paid credits; check your balance before starting. AI output is up to 1080p; 4K is not native generation.</div>
    <label>Creation Mode</label>
    <select id="vcMode" onchange="vcModeChanged()"><option value="automatic">⚡ Automatic — create story-matched scene breakdown and arrange media</option><option value="manual">🎛 Manual — edit scene descriptions, assign media and reorder scenes</option></select>
    <label>Story / Scene Description</label>
@@ -257,6 +257,22 @@
    <div class="row">
     <div><label>Export Resolution</label><select id="vcResolution"><option value="4k">4K UHD — 3840 × 2160</option><option value="1080">Full HD — 1920 × 1080</option><option value="720">HD — 1280 × 720</option></select></div>
     <div><label>Video Format</label><select id="vcRatio"><option value="16:9">16:9 Widescreen</option><option value="9:16">9:16 Vertical</option></select></div>
+   </div>
+   <div class="vc-ai-panel">
+    <div class="vc-ai-heading">AI VIDEO GENERATION</div>
+    <label>Secure Video Backend URL</label>
+    <input id="vcBackend" type="url" placeholder="https://your-worker.your-subdomain.workers.dev">
+    <label>App Access Token (not your fal API key)</label>
+    <input id="vcAppToken" type="password" placeholder="Your Cloudflare APP_TOKEN">
+    <div class="row">
+     <div><label>AI Clip Duration</label><select id="vcAiDuration"><option value="5">5 seconds / scene</option><option value="8">8 seconds / scene</option><option value="10">10 seconds / scene</option><option value="15">15 seconds / scene</option></select></div>
+     <div><label>AI Generation Quality</label><select id="vcAiResolution"><option value="720p">720p (lower cost)</option><option value="1080p">1080p</option></select></div>
+    </div>
+    <label>Visual Style / Character Consistency</label>
+    <textarea id="vcAiStyle" rows="2">Premium cinematic 3D animated family adventure, expressive consistent characters, detailed environments, polished studio-quality lighting, smooth natural motion, no text, no subtitles, no watermark. Keep character appearance consistent across every scene.</textarea>
+    <button type="button" id="vcAiGenerateBtn" onclick="vcGenerateAI()">✨ GENERATE REAL AI VIDEO FOR ALL SCENES</button>
+    <p class="video-creator-help">This sends one paid AI video request per scene. WAN 2.7 supports 2–15 second clips, 720p/1080p and generated audio. Each completed scene appears below with its own playable/downloadable clip. Check fal pricing before generating a full story.</p>
+    <div id="vcAiResults" class="vc-ai-results"></div>
    </div>
    <label>Add Scene Media (images / videos) — upload in scene order</label>
    <input id="vcFiles" type="file" accept="image/*,video/*" multiple onchange="vcLoadFiles(event)">
@@ -279,7 +295,7 @@
  <footer>CODD FRAME AI STUDIO · CREATIVE PRODUCTION WORKSPACE</footer>
 </div>
 
-<script src="script.js?v=6" defer></script>
+<script src="script.js?v=7" defer></script>
 
 </body>
 </html>
