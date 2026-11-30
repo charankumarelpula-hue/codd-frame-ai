@@ -4,7 +4,7 @@
 "use strict";
 
 const CoddFrame = {
-  version: "1.0.0",
+  version: "1.1.0",
   projects: [],
 
   generate(engine, idea, style, projectName) {
