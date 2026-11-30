@@ -484,7 +484,7 @@ document.querySelectorAll("details.tool").forEach(function(item){
   card.querySelector(".tool-sub").textContent=subtitle?subtitle.textContent:"Create your project";
   dashboard.appendChild(card);
   if(sidebar){
-   var sideLink=document.createElement("button");sideLink.type="button";sideLink.className="sidebar-tool-link";sideLink.textContent=(index+1<10?"0":"")+(index+1)+"  "+(title?title.textContent.replace(/^\\d+ · /,""):"Creative Tool");
+   var sideLink=document.createElement("button");sideLink.type="button";sideLink.className="sidebar-tool-link";sideLink.textContent=(index+1<10?"0":"")+(index+1)+"  "+(title?title.textContent.replace(/^\\s*\\d+\\s*[·.\\-–—]*\\s*/,"").trim():"Creative Tool");
    sideLink.addEventListener("click",function(){card.click();document.querySelectorAll(".sidebar-link").forEach(function(x){x.classList.remove("active");});});
    sidebar.appendChild(sideLink);
   }
@@ -826,3 +826,59 @@ function cfUseSuggestion(text){
  var input=document.getElementById("cfChatInput");
  if(input){input.value=text;input.focus();}
 }
+
+
+/* HOME CHAT CONNECTION SETTINGS */
+function cfSaveConnection(){
+ var urlField=document.getElementById("cfChatBackend");
+ var tokenField=document.getElementById("cfChatToken");
+ var status=document.getElementById("cfConnectionStatus");
+ var url=(urlField.value||"").trim().replace(/\/$/,"");
+ var token=(tokenField.value||"").trim();
+ if(!url||!token){
+  status.textContent="Enter both the Cloudflare Worker URL and App Access Token.";
+  status.className="cf-connection-status is-error";
+  return;
+ }
+ if(!/^https:\/\/[a-z0-9.-]+(?::\d+)?(?:\/.*)?$/i.test(url)){
+  status.textContent="Worker URL must start with https://";
+  status.className="cf-connection-status is-error";
+  return;
+ }
+ try{
+  localStorage.setItem("coddFrameWorkerUrl",url);
+  localStorage.setItem("coddFrameAppToken",token);
+ }catch(e){}
+ var backend=document.getElementById("vcBackend");
+ var appToken=document.getElementById("vcAppToken");
+ if(backend)backend.value=url;
+ if(appToken)appToken.value=token;
+ status.textContent="Connection details saved in this browser. Testing Worker...";
+ status.className="cf-connection-status";
+ fetch(url+"/health").then(function(r){
+  if(!r.ok)throw new Error("Worker health check returned "+r.status);
+  return r.json();
+ }).then(function(data){
+  status.textContent=data.ok?"Worker is reachable. ChatGPT still needs OPENAI_API_KEY set in Cloudflare.":"Worker replied, but its health response was unexpected.";
+ }).catch(function(e){
+  status.textContent="Could not reach Worker: "+e.message+". Check the Worker URL and deployment.";
+  status.className="cf-connection-status is-error";
+ });
+}
+
+(function cfRestoreConnection(){
+ try{
+  var url=localStorage.getItem("coddFrameWorkerUrl")||"";
+  var token=localStorage.getItem("coddFrameAppToken")||"";
+  var homeUrl=document.getElementById("cfChatBackend");
+  var homeToken=document.getElementById("cfChatToken");
+  var backend=document.getElementById("vcBackend");
+  var appToken=document.getElementById("vcAppToken");
+  if(homeUrl)homeUrl.value=url;
+  if(homeToken)homeToken.value=token;
+  if(backend)backend.value=url;
+  if(appToken)appToken.value=token;
+  var status=document.getElementById("cfConnectionStatus");
+  if(status&&url&&token)status.textContent="Connection details loaded. Click SAVE CONNECTION to test the Worker.";
+ }catch(e){}
+})();
