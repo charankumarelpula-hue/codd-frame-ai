@@ -305,3 +305,151 @@ This engine prepares a sound design plan; it does not generate audio files.`;
 };
 
 window.CoddFrame = CoddFrame;
+
+
+/* Main CODD FRAME Studio application */
+
+function val(id){return document.getElementById(id).value.trim()}
+function put(id,text){document.getElementById(id).textContent=text}
+function copy(id){
+ var text=document.getElementById(id).textContent;
+ if(!text || text.indexOf("will appear here")>=0){alert("First generate the content.");return}
+ if(navigator.clipboard && window.isSecureContext){
+  navigator.clipboard.writeText(text).then(function(){alert("Copied successfully!")}).catch(function(){fallbackCopy(text)});
+ }else{fallbackCopy(text)}
+}
+function fallbackCopy(text){
+ var t=document.createElement("textarea");t.value=text;document.body.appendChild(t);t.select();
+ try{document.execCommand("copy");alert("Copied successfully!")}catch(e){alert("Please select and copy the text manually.")}
+ document.body.removeChild(t);
+}
+function makeStory(){
+ var name=val("storyName");
+ if(!name){alert("Enter a story name first.");return}
+ var idea=val("storyIdea");
+ var genre=val("genre"),duration=val("duration"),language=val("language"),format=val("format");
+ var start,conflict,turn,end;
+ if(genre==="Comedy"){
+  start=name+" tries to solve a simple problem, but everything goes hilariously wrong.";
+  conflict="A series of unexpected misunderstandings creates an even bigger mess.";
+  turn="Just when things seem impossible, an accidental discovery changes everything.";
+  end="The chaos ends with an unexpected laugh and a heartwarming surprise.";
+ }else if(genre==="Horror" || genre==="Thriller"){
+  start=name+" discovers something strange in a place everyone else avoids.";
+  conflict="A mysterious presence begins following every move, and the truth becomes more frightening.";
+  turn="A hidden clue reveals that the danger is much closer than anyone imagined.";
+  end="One final revelation changes the meaning of everything that happened.";
+ }else if(genre==="Adventure" || genre==="Fantasy"){
+  start=name+" discovers a secret that opens the door to an unknown world.";
+  conflict="A dangerous journey tests courage, friendship and determination.";
+  turn="An unexpected ally reveals the secret power needed to face the challenge.";
+  end="A brave final decision saves the day, but a new mystery remains.";
+ }else if(genre==="Animal Story"){
+  start=name+" is a small animal living in a beautiful but unpredictable world.";
+  conflict="A sudden danger threatens the forest, and nobody knows how to stop it.";
+  turn="A surprising act of kindness brings unlikely friends together.";
+  end="The friends discover that courage and teamwork can change everything.";
+ }else{
+  start=name+" begins an ordinary day with a dream that seems impossible to achieve.";
+  conflict="An unexpected event changes everything, bringing loss, doubt and a difficult choice.";
+  turn="At the lowest moment, a small discovery reveals a new way forward.";
+  end="A powerful final decision brings an emotional ending and a memorable lesson.";
+ }
+ var story="TITLE: "+name+"\nGENRE: "+genre+"\nDURATION: "+duration+"\nFORMAT: "+format+"\n\nOPENING:\n"+start+"\n\nSTORY IDEA:\n"+(idea||"The story follows "+name+" through an unexpected journey.")+"\n\nTHE CONFLICT:\n"+conflict+"\n\nTHE BIG TURN:\n"+turn+"\n\nENDING:\n"+end+"\n\nCINEMATIC DIRECTION:\nUse expressive character acting, natural movement, detailed environments, cinematic lighting, emotional close-ups, carefully paced camera movements and connected sound design. Maintain consistent character appearance in every scene.\n\nFINAL NOTE:\nBuild suspense gradually. Let actions and expressions tell the story. Make the ending emotionally satisfying and memorable.";
+ if(language==="Telugu")story="శీర్షిక: "+name+"\nజానర్: "+genre+"\nనిడివి: "+duration+"\n\nప్రారంభం:\n"+start+"\n\nకథా ఆలోచన:\n"+(idea||name+" చుట్టూ జరిగే ఒక ఆసక్తికరమైన ప్రయాణం.")+"\n\nసమస్య:\n"+conflict+"\n\nమలుపు:\n"+turn+"\n\nముగింపు:\n"+end+"\n\nసినిమాటిక్ సూచనలు:\nప్రతి సీన్‌లో పాత్రల రూపం ఒకేలా ఉంచాలి. సహజమైన కదలికలు, భావోద్వేగాలు, సినిమాటిక్ లైటింగ్, కెమెరా కదలికలు, సౌండ్ ఎఫెక్ట్స్ ఉపయోగించాలి.";
+ put("storyOutput",story);
+ document.getElementById("sceneStory").value=story;
+ document.getElementById("videoStory").value=story;
+ document.getElementById("projectName").value=name;
+ document.getElementById("projectStory").value=story;
+}
+function splitScenes(text){
+ return text.replace(/\n+/g," ").match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[text];
+}
+function makeScenes(){
+ var story=val("sceneStory");if(!story){alert("Paste a story first.");return}
+ var parts=splitScenes(story),camera=val("sceneCamera"),out="CINEMATIC SCENE BREAKDOWN\n\n";
+ var angles=["Wide Establishing Shot","Medium Tracking Shot","Close-Up","Low Angle Shot","Over The Shoulder Shot","Extreme Close-Up"];
+ for(var i=0;i<parts.length;i++){
+  out+="SCENE "+(i+1)+"\nAction: "+parts[i].trim()+"\nCamera: "+(camera==="Automatic Cinematic Variety"?angles[i%angles.length]:camera)+"\nVisual: Cinematic composition, detailed environment, natural character movement, expressive acting.\nLighting: Atmospheric cinematic lighting.\nSound: Scene-matched ambience and subtle sound effects.\nTransition: Smooth cinematic cut.\n\n";
+ }
+ put("sceneOutput",out);
+}
+function makeCharacter(){
+ var n=val("charName"),d=val("charDetails");if(!n||!d){alert("Enter character name and appearance.");return}
+ put("charOutput","CHARACTER MASTER PROMPT\n\nName: "+n+"\nAppearance: "+d+"\nStyle: "+val("charStyle")+"\n\nCONSISTENCY RULES:\nKeep exactly the same face, body proportions, colors, clothing, accessories, eye color and identifying features in every scene. Do not redesign or alter the character. Maintain consistent proportions and recognizable expressions from every camera angle.\n\nRENDERING:\nHigh-quality cinematic lighting, detailed textures, natural movement, believable expressions, polished composition and professional animation quality.");
+}
+function makeCinematic(){
+ var s=val("cinScene");if(!s){alert("Describe your scene first.");return}
+ put("cinOutput","CINEMATIC SCENE PROMPT\n\nScene: "+s+"\nCamera Angle: "+val("cinCamera")+"\nCamera Movement: "+val("cinMove")+"\nLighting: "+val("cinLight")+"\n\nVisual Direction: Carefully composed cinematic frame, realistic depth, detailed environment, natural character motion, strong visual storytelling, professional color grading and smooth camera movement.\n\nSound Direction: Layered environment ambience, scene-matched Foley and emotional background score.");
+}
+function makeSound(){
+ var s=val("soundScene");if(!s){alert("Describe the scene first.");return}
+ put("soundOutput","SOUND & EDITING PLAN\n\nScene: "+s+"\n\nAMBIENCE: Create a natural environmental background matching the location.\nFOLEY: Add detailed footsteps, clothing movement, object interaction and action sounds where appropriate.\nSFX: Use carefully timed effects to emphasize important visual moments.\nMUSIC: Begin with a subtle atmospheric score, build intensity during suspense and soften during emotional moments.\nEDITING: Use clean cuts for action, slower transitions for emotional moments and sound bridges between connected scenes.\nMIXING: Keep dialogue clear, music balanced and sound effects synchronized with the action.");
+}
+function makeVideoPlan(){
+ var s=val("videoStory");if(!s){alert("Paste a story first.");return}
+ var parts=splitScenes(s),out="AUTOMATIC VIDEO PRODUCTION PLAN\n\nFormat: "+val("videoRatio")+"\nCamera Direction: "+val("videoCamera")+"\n\n";
+ for(var i=0;i<parts.length;i++){
+  out+="SCENE "+(i+1)+": "+parts[i].trim()+"\nVisual: Cinematic scene with consistent characters and environment.\nCamera: "+val("videoCamera")+", varied shot sizes and natural movement.\nAudio: Synchronized ambience, Foley and emotional music.\nEditing: Maintain story continuity and smooth transitions.\n\n";
+ }
+ out+="FINAL POST-PRODUCTION\nApply consistent color grading, balanced sound mix, clean transitions and export in "+val("videoRatio")+" format.";
+ put("videoOutput",out);
+}
+function makeFullPrompt(){
+ var n=val("projectName"),s=val("projectStory");if(!n||!s){alert("Enter project name and story.");return}
+ put("fullOutput","CODD FRAME — COMPLETE VIDEO PRODUCTION PROMPT\n\nPROJECT: "+n+"\nVISUAL STYLE: "+val("projectStyle")+"\n\nSTORY:\n"+s+"\n\nCHARACTER CONSISTENCY:\nKeep every character visually identical across all scenes. Preserve facial features, body proportions, costume, colors and accessories.\n\nSCENE DIRECTION:\nBreak the story into clear cinematic scenes. Every scene must continue naturally from the previous scene. Use appropriate wide shots, medium shots, close-ups and point-of-view shots.\n\nCAMERA:\nUse motivated camera movement, smooth tracking, controlled push-ins, cinematic framing and clear visual composition.\n\nLIGHTING & COLOR:\nUse physically believable lighting, atmospheric depth, detailed textures and consistent cinematic color grading.\n\nSOUND DESIGN:\nSynchronize dialogue, ambience, Foley, action sound effects and emotional background music with the events on screen.\n\nEDITING:\nMaintain pacing, continuity, visual clarity and emotional impact. Avoid random transitions and disconnected shots.\n\nQUALITY:\nHigh-quality cinematic production, natural movement, expressive acting, polished visuals and professional sound design.\n\nIMPORTANT:\nDo not change character designs between scenes. Avoid artificial-looking motion, inconsistent environments and unrelated visual details.");
+}
+document.querySelectorAll("details.tool").forEach(function(item){
+ item.addEventListener("toggle",function(){
+  if(item.open){
+   document.querySelectorAll("details.tool").forEach(function(other){
+    if(other!==item)other.open=false;
+   });
+  }
+ });
+});
+
+/* HOME PAGE CARD NAVIGATION */
+(function(){
+ var dashboard=document.getElementById("toolDashboard");
+ var back=document.getElementById("backToDashboard");
+ var heading=document.getElementById("workspaceHeading");
+ var tools=Array.prototype.slice.call(document.querySelectorAll("details.tool"));
+ if(!dashboard || !tools.length)return;
+ tools.forEach(function(tool,index){
+  var summary=tool.querySelector("summary");
+  var title=summary.querySelector(".tool-title");
+  var subtitle=summary.querySelector(".tool-sub");
+  var icon=summary.querySelector(".tool-icon");
+  var card=document.createElement("button");
+  card.type="button";
+  card.className="tool-card";
+  card.innerHTML='<span class="tool-icon"></span><span class="tool-title"></span><span class="tool-sub"></span><span class="card-open">OPEN STUDIO →</span>';
+  card.querySelector(".tool-icon").textContent=icon?icon.textContent:"✦";
+  card.querySelector(".tool-title").textContent=title?title.textContent:"Creative Tool";
+  card.querySelector(".tool-sub").textContent=subtitle?subtitle.textContent:"Create your project";
+  dashboard.appendChild(card);
+  tool.classList.add("workspace-hidden");
+  tool.open=false;
+  card.addEventListener("click",function(){
+   tools.forEach(function(other){other.classList.add("workspace-hidden");other.open=false;});
+   tool.classList.remove("workspace-hidden");
+   tool.open=true;
+   dashboard.style.display="none";
+   back.style.display="inline-block";
+   heading.textContent=title?title.textContent:"Creative Workspace";
+   heading.style.display="block";
+   window.scrollTo(0,0);
+  });
+ });
+ back.addEventListener("click",function(){
+  tools.forEach(function(tool){tool.classList.add("workspace-hidden");tool.open=false;});
+  dashboard.style.display="grid";
+  back.style.display="none";
+  heading.style.display="none";
+  window.scrollTo(0,0);
+ });
+})();
+
+
