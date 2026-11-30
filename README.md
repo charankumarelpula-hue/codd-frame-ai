@@ -1,18 +1,14 @@
 # CODD FRAME AI Studio
 
-A free, browser-based creative planning studio for stories, scenes, characters, cinematic prompts, sound/editing plans and video production prompts.
+A browser-based creative planning studio for story ideas, scene breakdowns, character consistency, cinematic camera direction, sound plans and video prompts.
 
-## Website
+Website: https://charankumarelpula-hue.github.io/codd-frame-ai/
 
-Open the GitHub Pages website: https://charankumarelpula-hue.github.io/codd-frame-ai/
+## Files
+- `index.html` — studio structure and tool forms.
+- `style.css` — responsive light-theme layout, dashboard cards and workspace styling.
+- `script.js` — story, scene, character, cinematic, sound and video-plan generators.
+- `index-new.html` — redirects to the main studio.
 
-## Project files
-
-- `index.html` — application structure and tool panels.
-- `style.css` — all visual styling, including the light premium dashboard theme.
-- `script.js` — tool generators, dashboard navigation and copy helpers.
-- `index-new.html` — redirects to the main application so there is only one maintained version.
-
-## Notes
-
-This is a front-end prompt and production-planning tool. It does not render video, generate images, or synthesize voice/audio by itself; those capabilities require external AI services.
+## Important
+This free static website prepares prompts and production plans. It does not itself render video, generate images, or synthesize audio. Those require separate services.
