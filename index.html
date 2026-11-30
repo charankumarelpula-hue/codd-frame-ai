@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#f5f7ff">
 <title>CODD FRAME AI Studio</title>
 
-<link rel="stylesheet" href="style.css?v=17">
+<link rel="stylesheet" href="style.css?v=18">
 
 
 <style id="codd-frame-light-theme">
@@ -90,6 +90,8 @@ footer{color:#9298a6!important}
     <p>Enter the Cloudflare Worker URL and App Access Token once. OpenAI API key must be stored securely in Cloudflare as OPENAI_API_KEY.</p>
     <label>Cloudflare Worker URL</label><input id="cfChatBackend" type="url" placeholder="https://your-worker.workers.dev">
     <label>App Access Token</label><input id="cfChatToken" type="password" placeholder="Your APP_TOKEN">
+    <button type="button" id="cfSaveConnection" onclick="cfSaveConnection()">SAVE CONNECTION</button>
+    <div id="cfConnectionStatus" class="cf-connection-status">Not connected yet</div>
     <p>ChatGPT API usage has separate billing from a ChatGPT subscription.</p>
    </div>
   </details>
@@ -385,7 +387,7 @@ footer{color:#9298a6!important}
  <footer>CODD FRAME AI STUDIO · CREATIVE PRODUCTION WORKSPACE</footer>
 </div>
 
-<script src="script.js?v=11" defer></script>
+<script src="script.js?v=12" defer></script>
 
 </body>
 </html>
