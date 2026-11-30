@@ -168,11 +168,24 @@
    <div class="arrow">⌄</div>
   </summary>
   <div class="content">
-   <label>Describe the Scene or Action</label>
-   <textarea id="soundScene" placeholder="Example: A door slowly opens and a mysterious shadow appears..."></textarea>
-   <button onclick="makeSound()">Generate Sound Design Plan</button>
+   <label>Choose Your Planning Mode</label>
+   <select id="soundMode" onchange="toggleSoundMode()">
+    <option value="automatic">⚡ Automatic — match camera & sound to each story scene</option>
+    <option value="manual">🎛 Manual — choose your own camera, sound & editing</option>
+   </select>
+   <label>Paste Your Complete Story</label>
+   <textarea id="soundScene" placeholder="Paste your story here. The planner will break it into scenes and create matching camera angles, sound effects and edits..."></textarea>
+   <div id="soundManualOptions" style="display:none">
+    <div class="row">
+     <div><label>Camera Angle</label><select id="soundCamera"><option>Automatic Cinematic Variety</option><option>Wide Establishing Shot</option><option>Medium Shot</option><option>Close-Up</option><option>Extreme Close-Up</option><option>Low Angle Shot</option><option>High Angle Shot</option><option>Over The Shoulder Shot</option><option>Point of View Shot</option></select></div>
+     <div><label>Camera Movement</label><select id="soundMovement"><option>Story-based Smooth Movement</option><option>Slow Push-In</option><option>Pull Back</option><option>Tracking Shot</option><option>Pan Left / Right</option><option>Tilt Up / Down</option><option>Handheld Camera</option><option>Static Camera</option><option>Crane / Aerial Movement</option></select></div>
+     <div><label>Sound Mood</label><select id="soundMood"><option>Match the Story Emotion</option><option>Mysterious & Suspenseful</option><option>Emotional & Heartwarming</option><option>Funny & Playful</option><option>Action & Adventure</option><option>Peaceful & Natural</option></select></div>
+     <div><label>Editing Style</label><select id="soundEdit"><option>Story-based Editing</option><option>Fast Action Cuts</option><option>Slow Emotional Cuts</option><option>Suspenseful Slow Build</option><option>Smooth Cinematic Transitions</option></select></div>
+    </div>
+   </div>
+   <button onclick="makeSound()">Generate Sound & Camera Plan</button>
    <button class="secondary" onclick="copy('soundOutput')">Copy Plan</button>
-   <div class="output" id="soundOutput">Sound plan will appear here.</div>
+   <div class="output" id="soundOutput">Your story-based sound and camera plan will appear here.</div>
   </div>
  </details>
 
