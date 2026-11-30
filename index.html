@@ -251,16 +251,16 @@
   <div class="content">
    <div class="video-creator-note"><strong>How this works:</strong> Add your own scene images or video clips (including clips made with an AI video service). Automatic mode arranges them against your story; Manual mode lets you reorder scenes. This editor assembles and exports your media locally in the browser. It does not generate AI footage from text by itself.</div>
    <label>Creation Mode</label>
-   <select id="vcMode" onchange="vcModeChanged()"><option value="automatic">⚡ Automatic — split story and arrange media in order</option><option value="manual">🎛 Manual — arrange and edit scenes yourself</option></select>
+   <select id="vcMode" onchange="vcModeChanged()"><option value="automatic">⚡ Automatic — create story-matched scene breakdown and arrange media</option><option value="manual">🎛 Manual — edit scene descriptions, assign media and reorder scenes</option></select>
    <label>Story / Scene Description</label>
-   <textarea id="vcStory" placeholder="Paste your story. Use separate paragraphs for separate scenes, or let Automatic mode split it..."></textarea>
+   <textarea id="vcStory" placeholder="Paste the complete story. Automatic mode identifies story beats and creates scene descriptions; Manual mode lets you edit every scene."></textarea>
    <div class="row">
     <div><label>Export Resolution</label><select id="vcResolution"><option value="4k">4K UHD — 3840 × 2160</option><option value="1080">Full HD — 1920 × 1080</option><option value="720">HD — 1280 × 720</option></select></div>
     <div><label>Video Format</label><select id="vcRatio"><option value="16:9">16:9 Widescreen</option><option value="9:16">9:16 Vertical</option></select></div>
    </div>
-   <label>Add Scene Media (images / videos)</label>
+   <label>Add Scene Media (images / videos) — upload in scene order</label>
    <input id="vcFiles" type="file" accept="image/*,video/*" multiple onchange="vcLoadFiles(event)">
-   <p class="video-creator-help">Choose scene images or video clips in story order. For best results, use short clips or images prepared for each scene. Supported export in this browser is WebM; MP4 conversion is not built in.</p>
+   <p class="video-creator-help">Automatic mode matches uploaded files to scenes in upload order. Manual mode lets you edit scene text and reorder scenes. Add images or clips for each scene. Browser export is WebM, not MP4.</p>
    <div class="row">
     <button type="button" onclick="vcBuildScenes()">BUILD SCENES FROM STORY</button>
     <button type="button" class="secondary" onclick="vcClear()">CLEAR PROJECT</button>
