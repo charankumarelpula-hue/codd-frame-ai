@@ -94,3 +94,11 @@ footer{padding:30px 8px;text-align:center;color:#96949d;font-size:9px;font-weigh
 .vc-download{display:inline-block;margin:14px 0 4px;padding:13px 18px;border-radius:5px;background:#51458e;color:#fff;text-decoration:none;font-size:11px;font-weight:900;letter-spacing:.7px}
 .vc-download:hover{background:#393263}
 @media(max-width:650px){.vc-scene-row{align-items:flex-start}.vc-scene-controls{flex-direction:column}.video-creator-note{font-size:11px}}
+
+
+.vc-scene-editor{align-items:flex-start}
+.vc-scene-editor .vc-scene-info{width:100%}
+.vc-scene-edit{min-height:76px;margin-top:5px;background:#fbfafc;font-size:12px;line-height:1.65}
+.vc-scene-edit:disabled{opacity:1;color:#4d4f61;background:#f8f7fa}
+.vc-scene-direction{display:block;padding:9px 11px;margin-top:5px;background:#f5f3fa;border-radius:4px;color:#66617f!important;font-size:10px!important;line-height:1.7}
+.vc-scene-editor .vc-scene-controls{padding-top:24px}
