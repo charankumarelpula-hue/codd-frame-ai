@@ -607,6 +607,7 @@ function vcMoveScene(index,delta){
 function vcClear(){
  vcScenes=[];vcMedia=[];vcUrls.forEach(function(url){URL.revokeObjectURL(url);});vcUrls=[];
  var input=document.getElementById("vcFiles");if(input)input.value="";
+ var aiResults=document.getElementById("vcAiResults");if(aiResults)aiResults.innerHTML="";
  var list=document.getElementById("vcSceneList");if(list)list.textContent="Your scene list will appear here after you add media and build scenes.";
  var link=document.getElementById("vcDownload");if(link){link.style.display="none";if(link.href)URL.revokeObjectURL(link.href);link.removeAttribute("href");}
  vcSetStatus("Project cleared.");
@@ -687,7 +688,7 @@ async function vcExport(){
  var blob=new Blob(chunks,{type:"video/webm"}),url=URL.createObjectURL(blob),link=document.getElementById("vcDownload");
  if(link.href)URL.revokeObjectURL(link.href);
  link.href=url;link.download="codd-frame-"+(d.w>=3000?"4k":d.w>=1900?"1080p":"720p")+"-"+Date.now()+".webm";link.style.display="inline-block";
- vcSetStatus("Export complete: "+d.w+" × "+d.h+" WebM video. Use DOWNLOAD EXPORTED VIDEO below. Video/audio soundtrack is not generated; add voice and music in a separate editing step.");
+ vcSetStatus("Export complete: "+d.w+" × "+d.h+" WebM video. Use DOWNLOAD EXPORTED VIDEO below. Generated clip audio is included when this browser supports audio mixing; check playback before publishing.");
 }
 
 
