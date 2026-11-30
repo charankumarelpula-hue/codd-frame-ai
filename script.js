@@ -383,10 +383,45 @@ function makeCinematic(){
  var s=val("cinScene");if(!s){alert("Describe your scene first.");return}
  put("cinOutput","CINEMATIC SCENE PROMPT\n\nScene: "+s+"\nCamera Angle: "+val("cinCamera")+"\nCamera Movement: "+val("cinMove")+"\nLighting: "+val("cinLight")+"\n\nVisual Direction: Carefully composed cinematic frame, realistic depth, detailed environment, natural character motion, strong visual storytelling, professional color grading and smooth camera movement.\n\nSound Direction: Layered environment ambience, scene-matched Foley and emotional background score.");
 }
-function makeSound(){
- var s=val("soundScene");if(!s){alert("Describe the scene first.");return}
- put("soundOutput","SOUND & EDITING PLAN\n\nScene: "+s+"\n\nAMBIENCE: Create a natural environmental background matching the location.\nFOLEY: Add detailed footsteps, clothing movement, object interaction and action sounds where appropriate.\nSFX: Use carefully timed effects to emphasize important visual moments.\nMUSIC: Begin with a subtle atmospheric score, build intensity during suspense and soften during emotional moments.\nEDITING: Use clean cuts for action, slower transitions for emotional moments and sound bridges between connected scenes.\nMIXING: Keep dialogue clear, music balanced and sound effects synchronized with the action.");
+function toggleSoundMode(){
+ var mode=val("soundMode"),panel=document.getElementById("soundManualOptions");
+ if(panel)panel.style.display=mode==="manual"?"block":"none";
 }
+function soundDirection(scene,index,mode){
+ var t=scene.toLowerCase(),camera,movement,ambience,foley,sfx,music,edit;
+ if(/run|running|chase|fight|attack|jump|escape|falls|crash|battle|explosion/.test(t)){
+  camera="Low Angle / Dynamic Tracking Shot";movement="Fast Tracking with brief handheld energy";ambience="Energetic location ambience";foley="Fast footsteps, body movement and object contact";sfx="Whooshes, impacts and action hits synchronized to movement";music="Driving action rhythm with rising percussion";edit="Fast action cuts matched to movement";
+ }else if(/sad|cry|tears|goodbye|loss|heart|love|hug|emotional|dies|remember/.test(t)){
+  camera="Emotional Close-Up";movement="Very Slow Push-In";ambience="Soft natural room or outdoor tone";foley="Gentle breathing, clothing movement and subtle touch sounds";sfx="Soft accent only at the emotional beat";music="Warm piano and gentle strings, leaving space for dialogue";edit="Longer holds and gentle dissolves";
+ }else if(/mystery|mysterious|shadow|strange|secret|dark|danger|fear|scary|monster|unknown|suspense/.test(t)){
+  camera="Wide Suspense Shot followed by Close-Up";movement="Slow Push-In or cautious POV movement";ambience="Low wind, distant environmental tone and quiet atmosphere";foley="Careful footsteps, breathing and small object movement";sfx="Subtle low boom, eerie sting or sudden reveal accent";music="Sparse suspense drones that gradually build";edit="Slow build, brief pause before reveal, then a clean cut";
+ }else if(/door|opens|opening|reveals|finds|discovers|looks|sees|appears/.test(t)){
+  camera="Over-The-Shoulder into Reveal Close-Up";movement="Slow Dolly-In, then gentle Pan to the reveal";ambience="Location ambience with a slight drop in background before reveal";foley="Door hinge, handle, footsteps and object handling";sfx="Soft reveal sting exactly when the subject appears";music="Curious, restrained tones that rise at the discovery";edit="Hold the reveal for a moment, then cut to reaction";
+ }else if(/talk|says|asks|answers|speaks|conversation|whispers/.test(t)){
+  camera="Medium Two-Shot with Over-The-Shoulder Close-Ups";movement="Gentle alternating pans or static dialogue coverage";ambience="Quiet location tone";foley="Clothing and small character movements";sfx="Keep effects minimal under speech";music="Low-volume emotional underscore";edit="Cut on dialogue and reactions, preserve pauses";
+ }else if(/forest|river|rain|water|wind|village|sunrise|sunset|walk|birds|flies/.test(t)){
+  camera="Wide Establishing Shot then Medium Tracking Shot";movement="Smooth Pan or Tracking Movement";ambience="Nature sounds matched to the setting: wind, birds, water or rain";foley="Footsteps, leaves, grass and nearby object movement";sfx="Natural accents only when visible action needs emphasis";music="Light atmospheric score matching the mood";edit="Smooth continuity cuts with gentle scene transitions";
+ }else{
+  camera=index%3===0?"Wide Establishing Shot":index%3===1?"Medium Shot":"Character Close-Up";movement=index%2===0?"Slow Tracking Shot":"Gentle Push-In";ambience="Natural background ambience matching the location";foley="Footsteps, clothing and object interaction where visible";sfx="Subtle synchronized accent for important actions";music="Story-matched cinematic score with a gentle emotional build";edit="Clean continuity cut with a short sound bridge";
+ }
+ if(mode==="manual"){
+  var ca=val("soundCamera"),mv=val("soundMovement"),sm=val("soundMood"),ed=val("soundEdit");
+  if(ca!=="Automatic Cinematic Variety")camera=ca;
+  if(mv!=="Story-based Smooth Movement")movement=mv;
+  if(sm!=="Match the Story Emotion")music=sm+" background score";
+  if(ed!=="Story-based Editing")edit=ed;
+ }
+ return "SCENE "+(index+1)+": "+scene.trim()+"\nCAMERA ANGLE: "+camera+"\nCAMERA MOVEMENT: "+movement+"\nAMBIENCE: "+ambience+"\nFOLEY: "+foley+"\nSOUND EFFECTS: "+sfx+"\nBACKGROUND MUSIC: "+music+"\nEDITING & TRANSITION: "+edit+"\n";
+}
+function makeSound(){
+ var s=val("soundScene");if(!s){alert("Paste your story first.");return}
+ var mode=val("soundMode")||"automatic",parts=splitScenes(s),out="CODD FRAME — STORY-BASED SOUND & CAMERA PLAN\n";
+ out+="MODE: "+(mode==="automatic"?"AUTOMATIC STORY MATCH":"MANUAL CUSTOM SETTINGS")+"\nTOTAL SCENES: "+parts.length+"\n\n";
+ for(var i=0;i<parts.length;i++)out+=soundDirection(parts[i],i,mode)+"\n";
+ out+="FINAL MIX & CONTINUITY\nKeep dialogue clear, synchronize every sound to visible action, maintain consistent character sound cues, balance music below dialogue and use matching ambience across connected scenes. Camera movement must follow the story action rather than change randomly.\n\nNOTE: This creates a production plan and prompts; it does not render video or generate audio files.";
+ put("soundOutput",out);
+}
+
 function makeVideoPlan(){
  var s=val("videoStory");if(!s){alert("Paste a story first.");return}
  var parts=splitScenes(s),out="AUTOMATIC VIDEO PRODUCTION PLAN\n\nFormat: "+val("videoRatio")+"\nCamera Direction: "+val("videoCamera")+"\n\n";
