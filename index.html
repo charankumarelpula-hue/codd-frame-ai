@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#f5f7ff">
 <title>CODD FRAME AI Studio</title>
 
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 
 </head>
 
@@ -22,8 +22,9 @@
  </div>
 </header>
 
-<div class="container">
- <section class="welcome">
+<aside class="studio-sidebar" aria-label="Studio navigation"><div class="sidebar-label">WORKSPACE</div><a class="sidebar-link active" href="#home" onclick="studioGoHome(event)">⌂ <span>Home</span></a><a class="sidebar-link" href="#create" onclick="studioOpenVideo(event)">✦ <span>AI Video Creator</span></a><div class="sidebar-label sidebar-tools-label">YOUR TOOLS</div><div id="sidebarTools"></div><div class="sidebar-bottom"><span class="sidebar-dot"></span> CODD FRAME STUDIO <small>CREATOR WORKSPACE</small></div></aside>
+<div class="container" id="home">
+ <section class="welcome" id="create">
   <div class="hero-copy"><div class="eyebrow"><span></span> YOUR IDEAS, DIRECTED</div>
    <h1>From first idea<br><em>to final frame.</em></h1>
    <p>A creative production workspace for building stories, shaping characters and planning every cinematic detail.</p>
@@ -249,34 +250,44 @@
    <div class="arrow">⌄</div>
   </summary>
   <div class="content">
-   <div class="video-creator-note"><strong>AI VIDEO ENGINE:</strong> Generate real text-to-video clips for every scene with WAN 2.7 through a secure server connection. Generated clips can include model-created background audio. You must first deploy the included Cloudflare Worker and add your fal API key there. Video generation uses paid credits; check your balance before starting. AI output is up to 1080p; 4K is not native generation.</div>
-   <label>Creation Mode</label>
-   <select id="vcMode" onchange="vcModeChanged()"><option value="automatic">⚡ Automatic — create story-matched scene breakdown and arrange media</option><option value="manual">🎛 Manual — edit scene descriptions, assign media and reorder scenes</option></select>
-   <label>Story / Scene Description</label>
-   <textarea id="vcStory" placeholder="Paste the complete story. Automatic mode identifies story beats and creates scene descriptions; Manual mode lets you edit every scene."></textarea>
-   <div class="row">
-    <div><label>Export Resolution</label><select id="vcResolution"><option value="4k">4K UHD — 3840 × 2160</option><option value="1080">Full HD — 1920 × 1080</option><option value="720">HD — 1280 × 720</option></select></div>
-    <div><label>Video Format</label><select id="vcRatio"><option value="16:9">16:9 Widescreen</option><option value="9:16">9:16 Vertical</option></select></div>
+   <div class="vc-workspace-intro">
+    <div class="vc-kicker">AI VIDEO STUDIO · TEXT TO VIDEO</div>
+    <h2>Turn your story into a film.</h2>
+    <p>Describe your idea. Build scenes. Direct every shot. Generate cinematic video clips.</p>
    </div>
-   <div class="vc-ai-panel">
-    <div class="vc-ai-heading">AI VIDEO GENERATION</div>
-    <label>Secure Video Backend URL</label>
-    <input id="vcBackend" type="url" placeholder="https://your-worker.your-subdomain.workers.dev">
-    <label>App Access Token (not your fal API key)</label>
-    <input id="vcAppToken" type="password" placeholder="Your Cloudflare APP_TOKEN">
+   <div class="vc-main-controls">
+    <label>CREATION MODE</label>
+    <select id="vcMode" onchange="vcModeChanged()"><option value="automatic">⚡ Automatic — direct scenes from my story</option><option value="manual">🎛 Manual — control every scene</option></select>
+    <label>YOUR STORY</label>
+    <textarea id="vcStory" placeholder="Describe the story you want to bring to life..."></textarea>
     <div class="row">
-     <div><label>AI Clip Duration</label><select id="vcAiDuration"><option value="5">5 seconds / scene</option><option value="8">8 seconds / scene</option><option value="10">10 seconds / scene</option><option value="15">15 seconds / scene</option></select></div>
-     <div><label>AI Generation Quality</label><select id="vcAiResolution"><option value="720p">720p (lower cost)</option><option value="1080p">1080p</option></select></div>
+     <div><label>VIDEO FORMAT</label><select id="vcRatio"><option value="9:16">9:16 · YouTube Shorts / Reels</option><option value="16:9">16:9 · Widescreen</option></select></div>
+     <div><label>EXPORT SIZE</label><select id="vcResolution"><option value="1080">1080p · Recommended</option><option value="4k">4K upscale · High load</option><option value="720">720p · Faster</option></select></div>
     </div>
-    <label>Visual Style / Character Consistency</label>
-    <textarea id="vcAiStyle" rows="2">Premium cinematic 3D animated family adventure, expressive consistent characters, detailed environments, polished studio-quality lighting, smooth natural motion, no text, no subtitles, no watermark. Keep character appearance consistent across every scene.</textarea>
-    <button type="button" id="vcAiGenerateBtn" onclick="vcGenerateAI()">✨ GENERATE REAL AI VIDEO FOR ALL SCENES</button>
-    <p class="video-creator-help">This sends one paid AI video request per scene. WAN 2.7 supports 2–15 second clips, 720p/1080p and generated audio. Each completed scene appears below with its own playable/downloadable clip. Check fal pricing before generating a full story.</p>
-    <div id="vcAiResults" class="vc-ai-results"></div>
+    <button type="button" class="vc-primary-generate" onclick="vcBuildScenes()">✦ BUILD MY STORY SCENES</button>
    </div>
-   <label>Add Scene Media (images / videos) — upload in scene order</label>
+   <details class="vc-advanced">
+    <summary>Advanced generation settings <span>MODEL · QUALITY · API CONNECTION</span></summary>
+    <div class="vc-ai-panel">
+     <div class="vc-ai-heading">AI VIDEO ENGINE</div>
+     <p class="video-creator-help">Connect your secure Cloudflare Worker and fal account once. Video generation uses paid credits. WAN 2.7 generates clips up to 1080p; 4K export is an upscale.</p>
+     <label>Secure Video Backend URL</label><input id="vcBackend" type="url" placeholder="https://your-worker.your-subdomain.workers.dev">
+     <label>App Access Token</label><input id="vcAppToken" type="password" placeholder="Your Cloudflare APP_TOKEN">
+     <div class="row">
+      <div><label>CLIP DURATION</label><select id="vcAiDuration"><option value="5">5 seconds / scene</option><option value="8">8 seconds / scene</option><option value="10">10 seconds / scene</option><option value="15">15 seconds / scene</option></select></div>
+      <div><label>AI QUALITY</label><select id="vcAiResolution"><option value="720p">720p · Lower cost</option><option value="1080p">1080p · Higher detail</option></select></div>
+     </div>
+     <label>VISUAL STYLE / CHARACTER CONSISTENCY</label>
+     <textarea id="vcAiStyle" rows="2">Premium cinematic 3D animated family adventure, expressive consistent characters, detailed environments, polished studio-quality lighting, smooth natural motion, no text, no subtitles, no watermark. Keep character appearance consistent across every scene.</textarea>
+    </div>
+   </details>
+   <div class="vc-generation-action">
+    <button type="button" id="vcAiGenerateBtn" onclick="vcGenerateAI()">✦ GENERATE AI VIDEO</button>
+    <span>One AI generation request per scene · Paid model credits may apply</span>
+   </div>
+   <details class="vc-advanced vc-media-settings"><summary>Upload your own images or video clips <span>OPTIONAL</span></summary><div class="vc-ai-panel"><label>ADD SCENE MEDIA</label>
    <input id="vcFiles" type="file" accept="image/*,video/*" multiple onchange="vcLoadFiles(event)">
-   <p class="video-creator-help">Automatic mode matches uploaded files to scenes in upload order. Manual mode lets you edit scene text and reorder scenes. Add images or clips for each scene. Browser export is WebM, not MP4.</p>
+   <p class="video-creator-help">Your images and clips are matched to scenes in upload order. Browser export is WebM.</p></div></details>
    <div class="row">
     <button type="button" onclick="vcBuildScenes()">BUILD SCENES FROM STORY</button>
     <button type="button" class="secondary" onclick="vcClear()">CLEAR PROJECT</button>
@@ -295,7 +306,7 @@
  <footer>CODD FRAME AI STUDIO · CREATIVE PRODUCTION WORKSPACE</footer>
 </div>
 
-<script src="script.js?v=7" defer></script>
+<script src="script.js?v=8" defer></script>
 
 </body>
 </html>
