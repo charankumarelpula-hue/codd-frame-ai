@@ -484,7 +484,7 @@ document.querySelectorAll("details.tool").forEach(function(item){
   card.querySelector(".tool-sub").textContent=subtitle?subtitle.textContent:"Create your project";
   dashboard.appendChild(card);
   if(sidebar){
-   var sideLink=document.createElement("button");sideLink.type="button";sideLink.className="sidebar-tool-link";sideLink.textContent=(index+1<10?"0":"")+(index+1)+"  "+(title?title.textContent.replace(/^\\s*\\d+\\s*[·.\\-–—]*\\s*/,"").trim():"Creative Tool");
+   var sideLink=document.createElement("button");sideLink.type="button";sideLink.className="sidebar-tool-link";sideLink.textContent=(index+1<10?"0":"")+(index+1)+"  "+(title?title.textContent.replace(/^[0-9]+[ ·.\\-–—]*/,"").trim():"Creative Tool");
    sideLink.addEventListener("click",function(){card.click();document.querySelectorAll(".sidebar-link").forEach(function(x){x.classList.remove("active");});});
    sidebar.appendChild(sideLink);
   }
@@ -716,9 +716,13 @@ async function vcExport(){
 
 
 async function vcAiRequest(path,options){
- var base=(document.getElementById("vcBackend").value||document.getElementById("cfChatBackend")?.value||"").trim().replace(/\/$/,"");
- var token=(document.getElementById("vcAppToken").value||document.getElementById("cfChatToken")?.value||"").trim();
- if(!base||!token)throw new Error("Enter the Cloudflare Worker URL and App Access Token first.");
+ var backendField=document.getElementById("vcBackend");
+ var homeBackendField=document.getElementById("cfChatBackend");
+ var tokenField=document.getElementById("vcAppToken");
+ var homeTokenField=document.getElementById("cfChatToken");
+ var base=((backendField&&backendField.value)||(homeBackendField&&homeBackendField.value)||localStorage.getItem("coddFrameWorkerUrl")||"").trim().replace(/\/$/,"");
+ var token=((tokenField&&tokenField.value)||(homeTokenField&&homeTokenField.value)||localStorage.getItem("coddFrameAppToken")||"").trim();
+ if(!base||!token)throw new Error("Open Connect AI services on the Home page and enter your Cloudflare Worker URL and App Access Token.");
  var response=await fetch(base+path,Object.assign({headers:{"Content-Type":"application/json","X-App-Token":token}},options||{}));
  var data=await response.json().catch(function(){return {};});
  if(!response.ok)throw new Error(data.error||data.message||("Backend error "+response.status));
