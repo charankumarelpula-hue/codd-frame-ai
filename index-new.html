@@ -1,253 +1,169 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080d18">
-<title>CODD FRAME AI Ultimate Studio</title>
-<link rel="stylesheet" href="style.css">
+<title>CODD FRAME AI Studio</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090d18;color:#eef2ff;font-family:Arial,sans-serif}
+header{padding:20px;background:#111827;border-bottom:1px solid #263248}
+header h1{margin:0;color:#60a5fa}
+header p{color:#94a3b8}
+main{padding:18px;max-width:1000px;margin:auto}
+.box{background:#111827;border:1px solid #263248;border-radius:12px;padding:18px;margin-bottom:16px}
+h2{color:#60a5fa}
+label{display:block;margin:12px 0 6px}
+input,textarea,select{width:100%;padding:12px;border-radius:8px;border:1px solid #334155;background:#0b1220;color:white}
+textarea{min-height:110px}
+button{background:#2563eb;color:white;border:0;border-radius:8px;padding:12px 18px;margin-top:12px;cursor:pointer;font-weight:bold}
+button:hover{background:#3b82f6}
+.output{white-space:pre-wrap;background:#0b1220;border:1px solid #334155;border-radius:8px;padding:14px;margin-top:12px;min-height:80px}
+</style>
 </head>
 <body>
-
 <header>
-  <div>
-    <div class="brand">CODD FRAME <span>AI</span></div>
-    <p>FREE ULTIMATE CREATIVE PRODUCTION STUDIO</p>
-  </div>
-  <button onclick="showHome()">Dashboard</button>
+<h1>CODD FRAME AI STUDIO</h1>
+<p>Free Creative Studio | Story • Scenes • Cinematic Prompts</p>
 </header>
-
 <main>
+<div class="box">
+<h2>🎬 Story Generator</h2>
+<label>Story Idea</label>
+<textarea id="idea" placeholder="Enter your story idea..."></textarea>
+<label>Video Style</label>
+<select id="style">
+<option>Cinematic 3D Animation</option>
+<option>Realistic Cinema</option>
+<option>Dark Mystery</option>
+<option>Emotional Animation</option>
+<option>Fantasy Adventure</option>
+</select>
+<label>Video Format</label>
+<select id="format">
+<option>9:16 Vertical Shorts</option>
+<option>16:9 Cinematic</option>
+</select>
+<label>Video Duration</label>
+<select id="duration">
+<option>30 Seconds</option>
+<option>60 Seconds</option>
+<option>3 Minutes</option>
+<option>5 Minutes</option>
+<option>10 Minutes</option>
+</select>
+<button onclick="generateStory()">Generate Story Plan</button>
+<div class="output" id="storyOutput">Your story plan will appear here.</div>
+</div>
+<div class="box">
+<h2>🧬 Character Consistency Builder</h2>
+<label>Character Name</label>
+<input id="charName" placeholder="Character name">
+<label>Character Appearance</label>
+<textarea id="charLook" placeholder="Describe face, body, clothes, colors, age, features..."></textarea>
+<button onclick="generateCharacter()">Create Character Master Prompt</button>
+<div class="output" id="charOutput">Character prompt will appear here.</div>
+</div>
 
-<section class="hero">
-  <h1>Create Beyond Imagination.</h1>
-  <p>Your complete creative production workspace.</p>
-  <button onclick="document.getElementById('engines').scrollIntoView({behavior:'smooth'})">
-    Explore Studio ↓
-  </button>
-</section>
+<div class="box">
+<h2>🎞️ Cinematic Scene Builder</h2>
+<label>Scene Description</label>
+<textarea id="scene" placeholder="Describe what happens in this scene..."></textarea>
+<label>Camera Movement</label>
+<select id="camera">
+<option>Slow cinematic tracking shot</option>
+<option>Wide establishing shot</option>
+<option>Close-up emotional shot</option>
+<option>Dynamic handheld shot</option>
+<option>Slow dolly zoom</option>
+<option>Low angle cinematic shot</option>
+</select>
+<button onclick="generateScene()">Generate Scene Prompt</button>
+<div class="output" id="sceneOutput">Scene prompt will appear here.</div>
+</div>
+<div class="box">
+<h2>🔊 Sound & Editing Planner</h2>
+<label>Scene / Action</label>
+<textarea id="soundScene" placeholder="Describe scene action, environment, emotions..."></textarea>
+<button onclick="generateSound()">Create Sound Design Plan</button>
+<div class="output" id="soundOutput">Sound design will appear here.</div>
+</div>
 
-<h2>Creative Production Engines</h2>
-<p class="subtitle">Choose an engine to start your project.</p>
-
-<section id="engines" class="grid">
-
-  <div class="card" onclick="openEngine('Story Generator')">
-    <div class="emoji">📖</div>
-    <h3>Story Engine</h3>
-    <p>Build stories, screenplays and emotional endings.</p>
-  </div>
-
-  <div class="card" onclick="openEngine('Character Creator')">
-    <div class="emoji">🧑‍🚀</div>
-    <h3>Character Engine</h3>
-    <p>Create detailed character profiles and consistency rules.</p>
-  </div>
-
-  <div class="card" onclick="openEngine('Scene & Prompt Builder')">
-    <div class="emoji">🎞️</div>
-    <h3>Scene Engine</h3>
-    <p>Plan cinematic scenes and camera directions.</p>
-  </div>
-
-  <div class="card" onclick="openEngine('Image Engine')">
-    <div class="emoji">🎨</div>
-    <h3>Image Engine</h3>
-    <p>Prepare detailed visual generation prompts.</p>
-  </div>
-
-  <div class="card" onclick="openEngine('Video Engine')">
-    <div class="emoji">🎬</div>
-    <h3>Video Engine</h3>
-    <p>Prepare cinematic video production prompts.</p>
-  </div>
-
-  <div class="card" onclick="openEngine('Voice Engine')">
-    <div class="emoji">🎙️</div>
-    <h3>Voice Engine</h3>
-    <p>Prepare narration and dialogue direction.</p>
-  </div>
-
-  <div class="card" onclick="openEngine('Sound Engine')">
-    <div class="emoji">🎵</div>
-    <h3>Sound Engine</h3>
-    <p>Design background music and sound effects.</p>
-  </div>
-
-</section>
-
-<section id="workspace" class="panel">
-
-  <button onclick="showHome()">← Dashboard</button>
-
-  <h2 id="engineTitle">Creative Workspace</h2>
-  <p class="subtitle">Enter your idea and configure your production.</p>
-
-  <label>Project Name</label>
-  <input id="projectName" placeholder="Enter project name">
-
-  <label>Creative Idea</label>
-  <textarea id="idea" placeholder="Describe your story, character, scene or video idea..."></textarea>
-
-  <label>Production Style</label>
-  <select id="style">
-    <option>3D Cinematic Animation</option>
-    <option>Cinematic Realistic</option>
-    <option>Pixar Inspired 3D</option>
-    <option>Documentary</option>
-    <option>Horror Mystery</option>
-    <option>Fantasy</option>
-    <option>Emotional Storytelling</option>
-  </select>
-
-  <button onclick="generatePrompt()">Generate</button>
-
-  <div class="panel">
-    <h3>Studio Output</h3>
-    <div id="result">Your creative output will appear here.</div>
-    <button onclick="copyResult()">Copy Output</button>
-    <button onclick="downloadOutput()">Download TXT</button>
-  </div>
-
-  <div class="panel">
-    <h3>Save Project</h3>
-    <button onclick="saveProject()">Save Current Project</button>
-  </div>
-
-</section>
-
-<section class="panel">
-  <h2>Project Library</h2>
-  <p class="subtitle">Your saved projects in this browser.</p>
-  <button onclick="showProjects()">Load Project Library</button>
-  <div id="projects"></div>
-</section>
+<div class="box">
+<h2>📋 Complete Production Prompt</h2>
+<button onclick="generateFull()">Generate Full Production Plan</button>
+<div class="output" id="fullOutput">Full production plan will appear here.</div>
+</div>
 
 </main>
 
-<footer>
-  CODD FRAME AI © 2026 | Free Creative Studio
-</footer>
-
-<script src="script.js"></script>
-
 <script>
-let currentEngine = "Story Generator";
-
-function openEngine(name) {
-  currentEngine = name;
-  document.getElementById("engineTitle").textContent = name;
-  document.getElementById("workspace").style.display = "block";
-  document.getElementById("engines").style.display = "none";
-  document.getElementById("result").textContent =
-    "Your creative output will appear here.";
-  document.getElementById("workspace").scrollIntoView({behavior:"smooth"});
+function generateStory(){
+let idea=document.getElementById('idea').value;
+let style=document.getElementById('style').value;
+let format=document.getElementById('format').value;
+let duration=document.getElementById('duration').value;
+document.getElementById('storyOutput').textContent=
+"STORY DEVELOPMENT PROMPT\n\n"+
+"Create an original, gripping "+duration+" story from this idea: "+idea+
+"\nVisual style: "+style+
+"\nFormat: "+format+
+"\n\nStructure:\n1. Powerful opening hook\n2. Introduce characters and setting\n3. Build suspense and emotional connection\n4. Unexpected twist\n5. Satisfying ending\n\n"+
+"Create a cinematic narrative with natural dialogue, detailed visual storytelling, strong emotional beats and replay value. Avoid generic AI storytelling.";
 }
 
-function showHome() {
-  document.getElementById("workspace").style.display = "none";
-  document.getElementById("engines").style.display = "grid";
-  document.getElementById("engines").scrollIntoView({behavior:"smooth"});
+function generateCharacter(){
+let name=document.getElementById('charName').value;
+let look=document.getElementById('charLook').value;
+document.getElementById('charOutput').textContent=
+"CHARACTER MASTER PROMPT\n\n"+
+"Character name: "+name+
+"\nAppearance: "+look+
+"\n\nMaintain EXACT character identity in every scene. Keep identical facial structure, body proportions, fur or skin, clothing, colors, accessories and age. No redesign, no random costume changes. Cinematic lighting, detailed textures, consistent visual design.";
 }
 
-function generatePrompt() {
-  const idea = document.getElementById("idea").value;
-  const style = document.getElementById("style").value;
-  const name = document.getElementById("projectName").value;
-
-  const output = CoddFrame.generate(
-    currentEngine, idea, style, name
-  );
-
-  document.getElementById("result").textContent = output;
+function generateScene(){
+let scene=document.getElementById('scene').value;
+let camera=document.getElementById('camera').value;
+document.getElementById('sceneOutput').textContent=
+"SCENE GENERATION PROMPT\n\n"+
+"Scene action: "+scene+
+"\nCamera: "+camera+
+"\n\nCreate a cinematic scene with realistic movement, natural physics, layered environment, detailed lighting, emotional facial expressions, cinematic composition and smooth motion. Maintain character consistency. No frozen poses, no unnatural movements, no visual glitches.";
 }
 
-function copyResult() {
-  const output = document.getElementById("result").textContent;
-
-  if (navigator.clipboard && window.isSecureContext) {
-    navigator.clipboard.writeText(output)
-      .then(() => alert("Output copied!"))
-      .catch(() => alert("Select and copy the output manually."));
-  } else {
-    alert("Select the output text and press Ctrl+C.");
-  }
+function generateSound(){
+let action=document.getElementById('soundScene').value;
+document.getElementById('soundOutput').textContent=
+"SOUND DESIGN PLAN\n\nScene: "+action+
+"\n\n1. Environment ambience matching the location.\n2. Layered background atmosphere.\n3. Foley sounds synchronized with movement.\n4. Emotional music at appropriate moments.\n5. Impact sounds for dramatic actions.\n6. Silence or reduced sound for suspense.\n7. Natural audio transitions.\n\nAudio generation prompt: Design immersive cinematic sound effects, realistic spatial audio, synchronized Foley, environmental ambience and carefully controlled music. Avoid repetitive sounds.";
 }
 
-function downloadOutput() {
-  const output = document.getElementById("result").textContent;
-  const blob = new Blob([output], {type:"text/plain"});
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = "codd-frame-output.txt";
-  a.click();
-  URL.revokeObjectURL(url);
+function generateFull(){
+let idea=document.getElementById('idea').value;
+let style=document.getElementById('style').value;
+let format=document.getElementById('format').value;
+let duration=document.getElementById('duration').value;
+let name=document.getElementById('charName').value;
+let look=document.getElementById('charLook').value;
+let scene=document.getElementById('scene').value;
+let camera=document.getElementById('camera').value;
+let sound=document.getElementById('soundScene').value;
+
+document.getElementById('fullOutput').textContent=
+"CODD FRAME - COMPLETE PRODUCTION BLUEPRINT\n\n"+
+"STORY: "+idea+
+"\nSTYLE: "+style+
+"\nFORMAT: "+format+
+"\nDURATION: "+duration+
+"\n\nCHARACTER: "+name+
+"\nCHARACTER DESIGN: "+look+
+"\n\nSCENE: "+scene+
+"\nCAMERA: "+camera+
+"\n\nSOUND DESIGN: "+sound+
+"\n\nPRODUCTION INSTRUCTIONS:\nCreate a compelling cinematic story. Divide it into scenes with individual visual prompts, camera movement, lighting, character dialogue, sound effects, music cues and transitions. Maintain character consistency. Include a negative prompt to prevent artifacts, distorted anatomy, inconsistent clothing, flickering, unnatural movement and low-quality rendering. Optimize the production for the selected video format.";
 }
 
-function saveProject() {
-  const name = document.getElementById("projectName").value.trim();
-  const idea = document.getElementById("idea").value.trim();
-  const output = document.getElementById("result").textContent;
-
-  if (!name || !idea) {
-    alert("Enter project name and idea first.");
-    return;
-  }
-
-  CoddFrame.save(name, idea, currentEngine, output);
-  alert("Project saved successfully!");
-}
-
-function showProjects() {
-  const projects = CoddFrame.getProjects();
-  const container = document.getElementById("projects");
-
-  container.textContent = "";
-
-  if (!projects.length) {
-    container.textContent = "No saved projects yet.";
-    return;
-  }
-
-  projects.forEach(project => {
-    const item = document.createElement("div");
-    item.className = "panel";
-
-    const title = document.createElement("h3");
-    title.textContent = project.name;
-
-    const engine = document.createElement("p");
-    engine.textContent = project.engine;
-
-    const load = document.createElement("button");
-    load.textContent = "Load Project";
-    load.onclick = () => {
-      document.getElementById("projectName").value = project.name;
-      document.getElementById("idea").value = project.idea;
-      document.getElementById("result").textContent = project.output;
-      currentEngine = project.engine;
-      document.getElementById("engineTitle").textContent = currentEngine;
-      document.getElementById("workspace").style.display = "block";
-      document.getElementById("engines").style.display = "none";
-      document.getElementById("workspace").scrollIntoView();
-    };
-
-    const remove = document.createElement("button");
-    remove.textContent = "Delete";
-    remove.onclick = () => {
-      if (confirm("Delete this project?")) {
-        CoddFrame.deleteProject(project.id);
-        showProjects();
-      }
-    };
-
-    item.append(title, engine, load, remove);
-    container.appendChild(item);
-  });
-}
 </script>
-
 </body>
 </html>
