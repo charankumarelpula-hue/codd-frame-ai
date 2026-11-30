@@ -152,6 +152,117 @@ header .brand{color:#ffffff!important}
 header .brand span{color:#ffd28a!important}
 header .tagline{color:#f0e4f6!important}
 
+
+
+/* CODD FRAME — MODERN AI STUDIO REDESIGN */
+:root{
+ --bg:#f5f7fc;--panel:#ffffff;--text:#17223b;--muted:#66738b;
+ --accent:#6548d7;--line:#e5e9f2;
+}
+html{scroll-behavior:smooth}
+body{
+ background:#f5f7fc!important;color:#17223b!important;
+ font-family:Inter,"Segoe UI",Arial,sans-serif!important;
+}
+header{
+ position:relative;padding:22px clamp(18px,5vw,72px)!important;
+ background:linear-gradient(110deg,#171b3d 0%,#392b78 55%,#6049b8 100%)!important;
+ border:0!important;box-shadow:0 8px 28px rgba(35,31,89,.18)!important;
+}
+header .brand{font-size:27px!important;letter-spacing:2.5px!important;color:#fff!important}
+header .brand span{color:#c9baff!important}
+header .tagline{color:#e2dcff!important;font-size:10px!important;letter-spacing:2px!important}
+.container{max-width:1240px!important;padding:36px clamp(16px,4vw,42px)!important}
+.welcome{
+ position:relative;overflow:hidden;padding:clamp(28px,4vw,48px)!important;
+ border:1px solid #ded8ff!important;border-radius:24px!important;
+ background:linear-gradient(115deg,#211b52 0%,#4d3a9b 58%,#7863d1 100%)!important;
+ box-shadow:0 18px 42px rgba(67,52,145,.17)!important;
+}
+.welcome:after{
+ content:"";position:absolute;width:270px;height:270px;border-radius:50%;
+ right:-70px;top:-115px;border:1px solid rgba(255,255,255,.18);
+ box-shadow:0 0 0 28px rgba(255,255,255,.035),0 0 0 58px rgba(255,255,255,.025);
+ pointer-events:none;
+}
+.welcome h1{position:relative;z-index:1;color:#fff!important;font-size:clamp(27px,4vw,40px)!important;line-height:1.15!important}
+.welcome p{position:relative;z-index:1;color:#e9e5ff!important;font-size:15px!important;max-width:700px!important}
+.section-label{color:#6250b4!important;font-size:11px!important;letter-spacing:2.4px!important;font-weight:850!important}
+#toolDashboard{gap:18px!important;margin-top:20px!important}
+#toolDashboard .tool-card{
+ position:relative;overflow:hidden;min-height:205px!important;padding:25px!important;
+ border-radius:20px!important;border:1px solid #e4e8f2!important;
+ box-shadow:0 8px 24px rgba(31,43,78,.055)!important;
+ transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease!important;
+}
+#toolDashboard .tool-card:before{
+ content:"";position:absolute;right:-35px;bottom:-55px;width:145px;height:145px;
+ border-radius:50%;background:rgba(255,255,255,.48);pointer-events:none;
+}
+#toolDashboard .tool-card:hover{
+ transform:translateY(-5px)!important;box-shadow:0 16px 34px rgba(31,43,78,.12)!important;
+}
+#toolDashboard .tool-card:nth-child(1){background:linear-gradient(145deg,#fff5df,#fff)!important;border-color:#f0dfb8!important}
+#toolDashboard .tool-card:nth-child(2){background:linear-gradient(145deg,#e7f7f2,#fff)!important;border-color:#cfece1!important}
+#toolDashboard .tool-card:nth-child(3){background:linear-gradient(145deg,#f2eafe,#fff)!important;border-color:#e4d6f8!important}
+#toolDashboard .tool-card:nth-child(4){background:linear-gradient(145deg,#eaf1ff,#fff)!important;border-color:#d5e1fb!important}
+#toolDashboard .tool-card:nth-child(5){background:linear-gradient(145deg,#fff0e8,#fff)!important;border-color:#f5d9ca!important}
+#toolDashboard .tool-card:nth-child(6){background:linear-gradient(145deg,#e8f6fb,#fff)!important;border-color:#d0eaf3!important}
+#toolDashboard .tool-card:nth-child(7){background:linear-gradient(145deg,#f8f1df,#fff)!important;border-color:#eee2bd!important}
+#toolDashboard .tool-card .tool-icon{
+ width:54px!important;height:54px!important;border-radius:16px!important;
+ font-size:25px!important;box-shadow:0 5px 12px rgba(30,40,70,.06);
+}
+#toolDashboard .tool-card:nth-child(1) .tool-icon{background:#f6e7bf!important;color:#966b18!important}
+#toolDashboard .tool-card:nth-child(2) .tool-icon{background:#cceee2!important;color:#24775e!important}
+#toolDashboard .tool-card:nth-child(3) .tool-icon{background:#e5d5fa!important;color:#7547a7!important}
+#toolDashboard .tool-card:nth-child(4) .tool-icon{background:#d7e4ff!important;color:#4167ad!important}
+#toolDashboard .tool-card:nth-child(5) .tool-icon{background:#ffdfce!important;color:#a75d35!important}
+#toolDashboard .tool-card:nth-child(6) .tool-icon{background:#d2edf6!important;color:#32758c!important}
+#toolDashboard .tool-card:nth-child(7) .tool-icon{background:#eee2bd!important;color:#8c6b25!important}
+#toolDashboard .tool-card .tool-title{font-size:16px!important;font-weight:800!important;color:#1c2942!important}
+#toolDashboard .tool-card .tool-sub{font-size:12px!important;color:#64718a!important;line-height:1.65!important}
+#toolDashboard .tool-card .card-open{color:#5742b4!important;font-size:10px!important;letter-spacing:1.5px!important}
+details.tool{
+ border:1px solid #e3e8f1!important;border-radius:18px!important;
+ background:#fff!important;box-shadow:0 8px 24px rgba(31,43,78,.055)!important;
+}
+details.tool[open]{border-color:#c9bdf5!important;box-shadow:0 14px 34px rgba(75,57,157,.10)!important}
+summary{padding:22px!important}
+.content{background:#fff!important;border-top:1px solid #edf0f6!important;padding:24px!important}
+label{color:#34415b!important;font-weight:650!important}
+input,textarea,select{
+ background:#fbfcff!important;color:#1d2940!important;border:1px solid #dce3ef!important;
+ border-radius:11px!important;padding:14px!important;
+}
+input:focus,textarea:focus,select:focus{
+ border-color:#8d79e3!important;box-shadow:0 0 0 3px rgba(111,85,211,.13)!important;
+}
+button{
+ background:linear-gradient(110deg,#6046ca,#8067e8)!important;color:#fff!important;
+ border-radius:11px!important;padding:13px 20px!important;
+ box-shadow:0 5px 14px rgba(87,65,190,.16);
+}
+button:hover{filter:brightness(1.06)!important}
+button.secondary,#backToDashboard{
+ background:#f0edff!important;color:#4e3ca8!important;border:1px solid #ddd5ff!important;box-shadow:none!important;
+}
+.output{background:#f7f8fd!important;border:1px solid #e2e7f1!important;border-radius:13px!important;color:#293650!important}
+#workspaceHeading{color:#202b45!important}
+footer{color:#8792a7!important}
+@media(max-width:850px){
+ #toolDashboard{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:560px){
+ header{padding:18px 16px!important}
+ header .brand{font-size:23px!important}
+ .container{padding:22px 14px!important}
+ .welcome{padding:27px 22px!important;border-radius:19px!important}
+ #toolDashboard{grid-template-columns:1fr!important}
+ #toolDashboard .tool-card{min-height:165px!important}
+ .content{padding:16px!important}
+}
+
 </style>
 </head>
 
