@@ -488,3 +488,152 @@ document.querySelectorAll("details.tool").forEach(function(item){
 })();
 
 
+
+
+/* VIDEO CREATOR — local scene assembly and 4K WebM export */
+var vcMedia=[];
+var vcScenes=[];
+var vcUrls=[];
+function vcSetStatus(message){var el=document.getElementById("vcStatus");if(el)el.textContent=message;}
+function vcModeChanged(){
+ var manual=document.getElementById("vcMode").value==="manual";
+ vcSetStatus(manual?"Manual mode: add media, build scenes, then use the arrows to reorder them.":"Automatic mode: scenes are split from your story and media is assigned in upload order.");
+}
+function vcLoadFiles(event){
+ vcUrls.forEach(function(url){URL.revokeObjectURL(url);});vcUrls=[];vcMedia=[];
+ var files=Array.prototype.slice.call(event.target.files||[]);
+ files.forEach(function(file,index){
+  var url=URL.createObjectURL(file);vcUrls.push(url);
+  var item={name:file.name,type:file.type,url:url,file:file,index:index};
+  if(file.type.indexOf("image/")===0){
+   item.kind="image";item.element=new Image();item.element.src=url;
+  }else if(file.type.indexOf("video/")===0){
+   item.kind="video";item.element=document.createElement("video");item.element.src=url;item.element.muted=true;item.element.playsInline=true;item.element.preload="auto";
+  }
+  if(item.kind)vcMedia.push(item);
+ });
+ vcSetStatus(vcMedia.length+" media file(s) loaded. Click BUILD SCENES FROM STORY.");
+}
+function vcSplitStory(){
+ var story=(document.getElementById("vcStory").value||"").trim();
+ if(!story)return [];
+ var paras=story.split(/\n\s*\n/).map(function(x){return x.trim();}).filter(Boolean);
+ if(paras.length>1)return paras;
+ return story.match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[story];
+}
+function vcBuildScenes(){
+ var parts=vcSplitStory();
+ if(!parts.length && !vcMedia.length){vcSetStatus("Paste a story or add at least one image/video file first.");return;}
+ if(!parts.length)parts=vcMedia.map(function(m,i){return "Scene "+(i+1)+": "+m.name;});
+ vcScenes=parts.map(function(text,index){return {text:text.trim(),media:vcMedia[index]||null,duration:vcMedia[index]&&vcMedia[index].kind==="video"?Math.max(1,Math.min(30,vcMedia[index].element.duration||5)):4};});
+ vcRenderSceneList();
+ vcDrawScene(vcScenes[0],0);
+ vcSetStatus("Built "+vcScenes.length+" scene(s). "+(vcMedia.length<vcScenes.length?"Some scenes have no media and will render as text cards. ":"")+"Preview or export when ready.");
+}
+function vcRenderSceneList(){
+ var box=document.getElementById("vcSceneList");if(!box)return;
+ if(!vcScenes.length){box.textContent="No scenes yet.";return;}
+ box.innerHTML="";
+ vcScenes.forEach(function(scene,index){
+  var row=document.createElement("div");row.className="vc-scene-row";
+  var info=document.createElement("div");info.className="vc-scene-info";
+  var title=document.createElement("strong");title.textContent="SCENE "+(index+1)+(scene.media?" · "+scene.media.name:" · TEXT CARD");
+  var desc=document.createElement("span");desc.textContent=scene.text;
+  info.appendChild(title);info.appendChild(desc);row.appendChild(info);
+  if(document.getElementById("vcMode").value==="manual"){
+   var controls=document.createElement("div");controls.className="vc-scene-controls";
+   var up=document.createElement("button");up.type="button";up.className="secondary";up.textContent="↑";up.disabled=index===0;up.onclick=function(){vcMoveScene(index,-1);};
+   var down=document.createElement("button");down.type="button";down.className="secondary";down.textContent="↓";down.disabled=index===vcScenes.length-1;down.onclick=function(){vcMoveScene(index,1);};
+   controls.appendChild(up);controls.appendChild(down);row.appendChild(controls);
+  }
+  box.appendChild(row);
+ });
+}
+function vcMoveScene(index,delta){
+ var target=index+delta;if(target<0||target>=vcScenes.length)return;
+ var temp=vcScenes[index];vcScenes[index]=vcScenes[target];vcScenes[target]=temp;vcRenderSceneList();vcSetStatus("Scene order updated.");
+}
+function vcClear(){
+ vcScenes=[];vcMedia=[];vcUrls.forEach(function(url){URL.revokeObjectURL(url);});vcUrls=[];
+ var input=document.getElementById("vcFiles");if(input)input.value="";
+ var list=document.getElementById("vcSceneList");if(list)list.textContent="Your scene list will appear here after you add media and build scenes.";
+ var link=document.getElementById("vcDownload");if(link){link.style.display="none";if(link.href)URL.revokeObjectURL(link.href);link.removeAttribute("href");}
+ vcSetStatus("Project cleared.");
+}
+function vcDimensions(){
+ var res=document.getElementById("vcResolution").value,ratio=document.getElementById("vcRatio").value;
+ var base=res==="4k"?3840:res==="1080"?1920:1280;
+ return ratio==="9:16"?{w:Math.round(base*9/16),h:base}:{w:base,h:Math.round(base*9/16)};
+}
+function vcDrawScene(scene,index){
+ var canvas=document.getElementById("vcPreview");if(!canvas)return;
+ var d=vcDimensions();canvas.width=d.w;canvas.height=d.h;
+ var ctx=canvas.getContext("2d");vcDrawFrame(ctx,canvas.width,canvas.height,scene,index,0);
+}
+function vcDrawFrame(ctx,w,h,scene,index,videoTime){
+ ctx.fillStyle="#171a2c";ctx.fillRect(0,0,w,h);
+ var media=scene&&scene.media,el=media&&media.element;
+ if(media&&media.kind==="image"&&el.complete&&el.naturalWidth){
+  var scale=Math.max(w/el.naturalWidth,h/el.naturalHeight),dw=el.naturalWidth*scale,dh=el.naturalHeight*scale;
+  ctx.drawImage(el,(w-dw)/2,(h-dh)/2,dw,dh);
+ }else if(media&&media.kind==="video"&&el.readyState>=2){
+  var scaleV=Math.max(w/el.videoWidth,h/el.videoHeight),dwV=el.videoWidth*scaleV,dhV=el.videoHeight*scaleV;
+  ctx.drawImage(el,(w-dwV)/2,(h-dhV)/2,dwV,dhV);
+ }else{
+  var grad=ctx.createLinearGradient(0,0,w,h);grad.addColorStop(0,"#242744");grad.addColorStop(1,"#574d83");ctx.fillStyle=grad;ctx.fillRect(0,0,w,h);
+  ctx.fillStyle="#c9b783";ctx.font="bold "+Math.round(w*.025)+"px Arial";ctx.fillText("CODD FRAME  /  SCENE "+(index+1),w*.08,h*.39);
+ }
+ var text=scene?scene.text:"CODD FRAME";var fs=Math.max(24,Math.round(w*.022));
+ ctx.fillStyle="rgba(10,12,24,.72)";ctx.fillRect(0,h*.76,w,h*.24);
+ ctx.fillStyle="#ffffff";ctx.font="bold "+fs+"px Arial";ctx.textBaseline="top";
+ var words=text.split(/\s+/),lines=[],line="";
+ words.forEach(function(word){var test=line?line+" "+word:word;if(ctx.measureText(test).width>w*.84&&line){lines.push(line);line=word;}else line=test;});
+ if(line)lines.push(line);
+ lines.slice(0,4).forEach(function(l,i){ctx.fillText(l,w*.08,h*.79+i*fs*1.35);});
+}
+async function vcWait(ms){return new Promise(function(resolve){setTimeout(resolve,ms);});}
+async function vcPlaySequence(ctx,canvas){
+ for(var i=0;i<vcScenes.length;i++){
+  var scene=vcScenes[i],media=scene.media,el=media&&media.element;
+  var duration=scene.duration||4,start=performance.now();
+  if(media&&media.kind==="video"){
+   try{el.pause();el.currentTime=0;await new Promise(function(resolve){if(el.readyState>=1)resolve();else{el.onloadedmetadata=resolve;el.onerror=resolve;}});duration=Math.max(1,Math.min(30,el.duration||duration));scene.duration=duration;await el.play();}catch(e){}
+  }
+  await new Promise(function(resolve){
+   function frame(now){
+    vcDrawFrame(ctx,canvas.width,canvas.height,scene,i,now-start);
+    if(now-start>=duration*1000){if(media&&media.kind==="video")el.pause();resolve();return;}
+    requestAnimationFrame(frame);
+   }requestAnimationFrame(frame);
+  });
+ }
+}
+async function vcPreviewPlay(){
+ if(!vcScenes.length){vcSetStatus("Build your scenes first.");return;}
+ var canvas=document.getElementById("vcPreview"),ctx=canvas.getContext("2d");
+ vcSetStatus("Playing preview...");
+ await vcPlaySequence(ctx,canvas);
+ vcSetStatus("Preview finished.");
+}
+async function vcExport(){
+ if(!vcScenes.length){vcSetStatus("Build your scenes first.");return;}
+ var canvas=document.getElementById("vcPreview"),ctx=canvas.getContext("2d"),d=vcDimensions();
+ canvas.width=d.w;canvas.height=d.h;
+ if(!canvas.captureStream||!window.MediaRecorder){vcSetStatus("This browser does not support video recording. Try a newer Chrome or Edge browser.");return;}
+ var stream=canvas.captureStream(30),mime="video/webm;codecs=vp9";
+ if(!MediaRecorder.isTypeSupported(mime))mime="video/webm;codecs=vp8";
+ if(!MediaRecorder.isTypeSupported(mime))mime="video/webm";
+ var chunks=[],recorder;
+ try{recorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:d.w>=3000?18000000:8000000});}
+ catch(e){vcSetStatus("Could not start video export in this browser: "+e.message);return;}
+ recorder.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data);};
+ var done=new Promise(function(resolve){recorder.onstop=resolve;});
+ recorder.start(1000);
+ vcSetStatus("Exporting "+d.w+" × "+d.h+" video. Keep this tab open until export finishes.");
+ try{await vcPlaySequence(ctx,canvas);}catch(e){vcSetStatus("Export stopped: "+e.message);}
+ recorder.stop();await done;stream.getTracks().forEach(function(t){t.stop();});
+ var blob=new Blob(chunks,{type:"video/webm"}),url=URL.createObjectURL(blob),link=document.getElementById("vcDownload");
+ if(link.href)URL.revokeObjectURL(link.href);
+ link.href=url;link.download="codd-frame-"+(d.w>=3000?"4k":d.w>=1900?"1080p":"720p")+"-"+Date.now()+".webm";link.style.display="inline-block";
+ vcSetStatus("Export complete: "+d.w+" × "+d.h+" WebM video. Use DOWNLOAD EXPORTED VIDEO below. Video/audio soundtrack is not generated; add voice and music in a separate editing step.");
+}
