@@ -497,7 +497,8 @@ var vcUrls=[];
 function vcSetStatus(message){var el=document.getElementById("vcStatus");if(el)el.textContent=message;}
 function vcModeChanged(){
  var manual=document.getElementById("vcMode").value==="manual";
- vcSetStatus(manual?"Manual mode: add media, build scenes, then use the arrows to reorder them.":"Automatic mode: scenes are split from your story and media is assigned in upload order.");
+ if(vcScenes.length)vcRenderSceneList();
+ vcSetStatus(manual?"Manual mode: edit each scene description and use arrows to reorder scenes.":"Automatic mode: story-based scene descriptions are generated from the story.");
 }
 function vcLoadFiles(event){
  vcUrls.forEach(function(url){URL.revokeObjectURL(url);});vcUrls=[];vcMedia=[];
@@ -569,7 +570,7 @@ function vcRenderSceneList(){
   var info=document.createElement("div");info.className="vc-scene-info";
   var title=document.createElement("strong");title.textContent="SCENE "+(index+1)+(scene.media?" · "+scene.media.name:" · MEDIA NOT ASSIGNED");
   var desc=document.createElement("textarea");desc.className="vc-scene-edit";desc.value=scene.text;desc.setAttribute("aria-label","Edit scene "+(index+1)+" story action");desc.disabled=!manual;
-  desc.onchange=function(){scene.text=desc.value;vcDrawScene(vcScenes[0],0);};
+  desc.onchange=function(){scene.text=desc.value;scene.direction=vcSceneDirection(scene.text,index);vcRenderSceneList();vcDrawScene(vcScenes[0],0);};
   var direction=document.createElement("span");direction.className="vc-scene-direction";direction.textContent="STORY BEAT: "+scene.direction.beat+" | CAMERA: "+scene.direction.shot+" | MOVEMENT: "+scene.direction.movement+" | LIGHT: "+scene.direction.lighting+" | SOUND: "+scene.direction.sound;
   info.appendChild(title);info.appendChild(desc);info.appendChild(direction);row.appendChild(info);
   if(manual){
