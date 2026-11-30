@@ -484,7 +484,7 @@ document.querySelectorAll("details.tool").forEach(function(item){
   card.querySelector(".tool-sub").textContent=subtitle?subtitle.textContent:"Create your project";
   dashboard.appendChild(card);
   if(sidebar){
-   var sideLink=document.createElement("button");sideLink.type="button";sideLink.className="sidebar-tool-link";sideLink.textContent=(index+1<10?"0":"")+(index+1)+"  "+(title?title.textContent.replace(/^[0-9]+[ ·.\\-–—]*/,"").trim():"Creative Tool");
+   var sideLink=document.createElement("button");sideLink.type="button";sideLink.className="sidebar-tool-link";sideLink.textContent=(index+1<10?"0":"")+(index+1)+"  "+(title?title.textContent.replace(/^[0-9]+/,"").replace(/^[ ·.-]+/,"").trim():"Creative Tool");
    sideLink.addEventListener("click",function(){card.click();document.querySelectorAll(".sidebar-link").forEach(function(x){x.classList.remove("active");});});
    sidebar.appendChild(sideLink);
   }
