@@ -27,6 +27,43 @@ button:hover{background:#3b82f6}
 <p>Free Creative Studio | Story • Scenes • Cinematic Prompts</p>
 </header>
 <main>
+  <div class="box">
+<h2>🎬 AUTOMATIC STORY TO VIDEO</h2>
+
+<label>Story Idea</label>
+<textarea id="autoIdea" placeholder="Enter your story idea..."></textarea>
+
+<label>Main Character</label>
+<textarea id="autoCharacter" placeholder="Describe your main character..."></textarea>
+
+<label>Video Duration</label>
+<select id="autoDuration">
+<option value="30">30 Seconds</option>
+<option value="60" selected>60 Seconds</option>
+<option value="180">3 Minutes</option>
+<option value="300">5 Minutes</option>
+<option value="600">10 Minutes</option>
+</select>
+
+<label>Aspect Ratio</label>
+<select id="autoRatio">
+<option>9:16 Vertical</option>
+<option>16:9 Widescreen</option>
+</select>
+
+<label>Visual Style</label>
+<select id="autoStyle">
+<option>Cinematic 3D Animation</option>
+<option>Realistic Cinematic</option>
+<option>Dark Mystery</option>
+<option>Emotional Animation</option>
+</select>
+
+<button onclick="autoStoryVideo()">GENERATE COMPLETE VIDEO PLAN</button>
+<button onclick="copyAutoPlan()">COPY ALL PROMPTS</button>
+
+<div class="output" id="autoResult">Your complete video production plan will appear here.</div>
+</div>
 <div class="box">
 <h2>🎬 Story Generator</h2>
 <label>Story Idea</label>
@@ -165,5 +202,80 @@ document.getElementById('fullOutput').textContent=
 }
 
 </script>
+  function autoStoryVideo(){
+
+const idea=document.getElementById("autoIdea").value.trim();
+const character=document.getElementById("autoCharacter").value.trim();
+const duration=parseInt(document.getElementById("autoDuration").value);
+const ratio=document.getElementById("autoRatio").value;
+const style=document.getElementById("autoStyle").value;
+
+if(!idea){
+alert("Please enter your Story Idea!");
+return;
+}
+
+const scenes=Math.max(3,Math.ceil(duration/10));
+const sceneTime=Math.floor(duration/scenes);
+let result="CODD FRAME - AUTOMATIC STORY TO VIDEO\n";
+result+="====================================\n\n";
+result+="STORY IDEA: "+idea+"\n";
+result+="MAIN CHARACTER: "+(character||"Create an original character")+"\n";
+result+="STYLE: "+style+"\n";
+result+="FORMAT: "+ratio+"\n";
+result+="DURATION: "+duration+" seconds\n\n";
+
+result+="CHARACTER MASTER CONSISTENCY PROMPT\n";
+result+="Keep the exact same character identity, face, body proportions, colors, clothing, accessories and voice in every scene. Never redesign or change the character.\n\n";
+
+result+="STORY STRUCTURE\n";
+result+="Create an original story with a powerful opening hook, emotional connection, rising suspense, unexpected twist and memorable ending.\n\n";
+
+for(let i=1;i<=scenes;i++){
+
+let start=(i-1)*sceneTime;
+let end=i===scenes?duration:i*sceneTime;
+
+let phase;
+
+if(i===1) phase="Opening hook: Start with a visually powerful and mysterious moment that immediately grabs attention.";
+else if(i===scenes) phase="Finale: Deliver a satisfying, emotional and memorable ending.";
+else if(i===scenes-1) phase="Climax: Reveal the biggest danger, surprise or emotional turning point.";
+else phase="Story development: Advance the plot with meaningful action, character emotion and suspense.";
+
+result+="SCENE "+i+" ("+start+"-"+end+" seconds)\n";
+result+="STORY ACTION: "+phase+"\n";
+result+="VIDEO PROMPT: "+idea+". "+phase+" Feature "+(character||"the same main character")+" with consistent appearance. "+style+", cinematic composition, natural movement, detailed environment, realistic lighting, expressive emotions, smooth animation, "+ratio+".\n";
+result+="CAMERA: Use cinematic camera movement appropriate to the action, with a clear subject focus.\n";
+result+="LIGHTING: Match the atmosphere and emotion of the scene.\n";
+result+="SOUND EFFECTS: Add synchronized footsteps, environmental ambience, action Foley and emotional music where appropriate.\n";
+result+="TRANSITION: Use a smooth cinematic transition into the next scene.\n\n";
+}
+
+result+="NEGATIVE PROMPT\n";
+result+="Inconsistent characters, changing clothes, distorted faces, extra limbs, flickering, unnatural movement, blurry frames, poor anatomy, random objects, text artifacts, watermark.\n\n";
+
+result+="FINAL EDITING NOTES\n";
+result+="Maintain continuity between scenes. Synchronize sound effects with visible actions. Use cinematic color grading, balanced music and clean transitions. Export in "+ratio+".\n";
+
+document.getElementById("autoResult").textContent=result;
+}
+
+function copyAutoPlan(){
+const output=document.getElementById("autoResult").textContent;
+if(!output || output.includes("will appear here")){
+alert("Generate a video plan first!");
+return;
+}
+if(navigator.clipboard && navigator.clipboard.writeText){
+navigator.clipboard.writeText(output).then(()=>{
+alert("Complete video plan copied!");
+}).catch(()=>{
+alert("Copy failed. Please select and copy the output manually.");
+});
+}else{
+alert("Select the generated text and press Ctrl+C.");
+}
+}
 </body>
 </html>
