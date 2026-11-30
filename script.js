@@ -517,30 +517,62 @@ function vcLoadFiles(event){
 function vcSplitStory(){
  var story=(document.getElementById("vcStory").value||"").trim();
  if(!story)return [];
- var paras=story.split(/\n\s*\n/).map(function(x){return x.trim();}).filter(Boolean);
- if(paras.length>1)return paras;
- return story.match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[story];
+ var paras=story.split(/\\n\\s*\\n/).map(function(x){return x.trim();}).filter(Boolean);
+ var beats=[];
+ paras.forEach(function(p){
+  var sentences=p.match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[p];
+  var group="";
+  sentences.forEach(function(sentence){
+   sentence=sentence.trim();if(!sentence)return;
+   group+=(group?" ":"")+sentence;
+   if(/[.!?]$/.test(sentence)||group.length>260){beats.push(group.trim());group="";}
+  });
+  if(group)beats.push(group.trim());
+ });
+ if(beats.length<=1 && beats[0] && beats[0].length>220){
+  var words=beats[0].split(/\\s+/),chunk=[];
+  beats=[];words.forEach(function(word){chunk.push(word);if(chunk.length>=35){beats.push(chunk.join(" "));chunk=[];}});
+  if(chunk.length)beats.push(chunk.join(" "));
+ }
+ return beats;
+}
+function vcSceneDirection(text,index){
+ var t=text.toLowerCase(),shot="Medium cinematic shot",move="Slow tracking movement",light="Natural cinematic lighting",sound="Location ambience and subtle Foley",beat="Story progression";
+ if(/forest|river|village|mountain|sea|ocean|house|room|street|sunrise|sunset|rain|night|morning/.test(t)){shot="Wide establishing shot revealing the story location";move="Slow pan across the environment";light=/night|dark|moon/.test(t)?"Cool moonlight with atmospheric shadows":"Soft natural light with cinematic depth";beat="Establish the setting and atmosphere";}
+ if(/walk|runs|running|chase|escape|jumps|fight|attacks|falls|drives|flies|swims/.test(t)){shot="Dynamic wide shot followed by action close-up";move="Tracking camera following the character's movement";sound="Footsteps or movement Foley, action effects and environmental ambience";beat="Show the action clearly with readable movement";}
+ if(/sad|cries|crying|tears|love|hugs|goodbye|misses|dies|heartbroken|emotional/.test(t)){shot="Emotional close-up focused on facial expression";move="Very slow push-in";light="Soft directional light with gentle shadows";sound="Quiet ambience, delicate Foley and restrained emotional music";beat="Hold on the character's emotional reaction";}
+ if(/mystery|secret|strange|shadow|dark|danger|fear|scared|monster|unknown|suspense/.test(t)){shot="Suspenseful wide shot moving into a close-up";move="Slow cautious push-in";light="Low-key lighting with deep shadows";sound="Low atmospheric drone, faint wind and suspense accent";beat="Build suspense and reveal visual clues";}
+ if(/finds|discovers|opens|reveals|sees|appears|surprise|suddenly/.test(t)){shot="Over-the-shoulder reveal shot then reaction close-up";move="Slow dolly-in followed by a reveal pan";sound="Object Foley and a subtle reveal sound";beat="Emphasize the discovery and the character's reaction";}
+ if(/talks|says|asks|replies|whispers|shouts|speaks/.test(t)){shot="Medium dialogue shot with reaction close-ups";move="Gentle alternating camera angles";sound="Clear dialogue space with quiet room tone";beat="Show who is speaking and capture reactions";}
+ return {shot:shot,movement:move,lighting:light,sound:sound,beat:beat};
 }
 function vcBuildScenes(){
  var parts=vcSplitStory();
- if(!parts.length && !vcMedia.length){vcSetStatus("Paste a story or add at least one image/video file first.");return;}
+ if(!parts.length && !vcMedia.length){vcSetStatus("Paste your story first, or add media files.");return;}
  if(!parts.length)parts=vcMedia.map(function(m,i){return "Scene "+(i+1)+": "+m.name;});
- vcScenes=parts.map(function(text,index){return {text:text.trim(),media:vcMedia[index]||null,duration:vcMedia[index]&&vcMedia[index].kind==="video"?Math.max(1,Math.min(30,vcMedia[index].element.duration||5)):4};});
+ var manual=document.getElementById("vcMode").value==="manual";
+ vcScenes=parts.map(function(text,index){
+  var direction=vcSceneDirection(text,index);
+  return {text:text.trim(),direction:direction,media:vcMedia[index]||null,duration:vcMedia[index]&&vcMedia[index].kind==="video"?Math.max(1,Math.min(30,vcMedia[index].element.duration||5)):4};
+ });
  vcRenderSceneList();
  vcDrawScene(vcScenes[0],0);
- vcSetStatus("Built "+vcScenes.length+" scene(s). "+(vcMedia.length<vcScenes.length?"Some scenes have no media and will render as text cards. ":"")+"Preview or export when ready.");
+ vcSetStatus((manual?"Manual scene draft created. Edit each scene below. ":"Automatic story-matched breakdown created. ")+vcScenes.length+" scenes. Camera, lighting and sound suggestions are based on each scene's story action. Upload matching media in the same order.");
 }
 function vcRenderSceneList(){
  var box=document.getElementById("vcSceneList");if(!box)return;
  if(!vcScenes.length){box.textContent="No scenes yet.";return;}
  box.innerHTML="";
+ var manual=document.getElementById("vcMode").value==="manual";
  vcScenes.forEach(function(scene,index){
-  var row=document.createElement("div");row.className="vc-scene-row";
+  var row=document.createElement("div");row.className="vc-scene-row vc-scene-editor";
   var info=document.createElement("div");info.className="vc-scene-info";
-  var title=document.createElement("strong");title.textContent="SCENE "+(index+1)+(scene.media?" · "+scene.media.name:" · TEXT CARD");
-  var desc=document.createElement("span");desc.textContent=scene.text;
-  info.appendChild(title);info.appendChild(desc);row.appendChild(info);
-  if(document.getElementById("vcMode").value==="manual"){
+  var title=document.createElement("strong");title.textContent="SCENE "+(index+1)+(scene.media?" · "+scene.media.name:" · MEDIA NOT ASSIGNED");
+  var desc=document.createElement("textarea");desc.className="vc-scene-edit";desc.value=scene.text;desc.setAttribute("aria-label","Edit scene "+(index+1)+" story action");desc.disabled=!manual;
+  desc.onchange=function(){scene.text=desc.value;vcDrawScene(vcScenes[0],0);};
+  var direction=document.createElement("span");direction.className="vc-scene-direction";direction.textContent="STORY BEAT: "+scene.direction.beat+" | CAMERA: "+scene.direction.shot+" | MOVEMENT: "+scene.direction.movement+" | LIGHT: "+scene.direction.lighting+" | SOUND: "+scene.direction.sound;
+  info.appendChild(title);info.appendChild(desc);info.appendChild(direction);row.appendChild(info);
+  if(manual){
    var controls=document.createElement("div");controls.className="vc-scene-controls";
    var up=document.createElement("button");up.type="button";up.className="secondary";up.textContent="↑";up.disabled=index===0;up.onclick=function(){vcMoveScene(index,-1);};
    var down=document.createElement("button");down.type="button";down.className="secondary";down.textContent="↓";down.disabled=index===vcScenes.length-1;down.onclick=function(){vcMoveScene(index,1);};
