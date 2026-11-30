@@ -8,53 +8,57 @@
 <title>CODD FRAME AI Studio</title>
 
 <style>
+
 *{box-sizing:border-box}
-body{margin:0;background:#080d18;color:#e8edf7;font-family:Arial,sans-serif}
-header{padding:24px 5%;background:linear-gradient(120deg,#111d35,#0b1222);border-bottom:1px solid #25344e}
-.brand{font-size:27px;font-weight:900;letter-spacing:3px}
-.brand span{color:#55a6ff}
-.tagline{color:#8496b5;font-size:12px;margin-top:7px;letter-spacing:2px}
-.container{max-width:1100px;margin:auto;padding:25px 18px}
-.welcome{padding:28px;border:1px solid #263b5b;border-radius:18px;background:linear-gradient(120deg,#142440,#101827);margin-bottom:25px}
-.welcome h1{font-size:25px;margin:0 0 10px}
-.welcome p{color:#9eafc9;line-height:1.6;margin:0}
-.section-label{font-size:12px;color:#65aaff;font-weight:bold;letter-spacing:2px;margin:25px 0 12px}
-details.tool{background:#101a2b;border:1px solid #263751;border-radius:14px;margin:12px 0;overflow:hidden;transition:.2s}
-details.tool[open]{border-color:#428ff0;box-shadow:0 8px 25px #0005}
+:root{--bg:#111315;--panel:#1b1e22;--panel2:#20242a;--line:#343a42;--text:#f4f2ed;--muted:#a6a9ad;--gold:#d9b878;--blue:#8eb8e8}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,"Segoe UI",Arial,sans-serif}
+header{padding:22px 5%;background:#17191c;border-bottom:1px solid #30343a;display:flex;align-items:center;justify-content:space-between}
+.brand{font-size:25px;font-weight:850;letter-spacing:3px;color:#f4f2ed}
+.brand span{color:var(--gold)}
+.tagline{color:#9b9da1;font-size:10px;letter-spacing:2.2px}
+.container{max-width:1200px;margin:auto;padding:34px 24px}
+.welcome{padding:35px 38px;border:1px solid #3a3c3d;border-radius:18px;background:linear-gradient(115deg,#272a2b,#1b1e20 62%,#28251f);margin-bottom:34px}
+.welcome h1{font-size:clamp(25px,4vw,36px);letter-spacing:-.8px;margin:0 0 12px;color:#faf8f2}
+.welcome p{color:#b7b7b2;line-height:1.7;margin:0;max-width:720px}
+.section-label{font-size:11px;color:var(--gold);font-weight:800;letter-spacing:2.3px;margin:28px 0 16px}
+#toolDashboard{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:20px 0 35px}
+.tool-card{min-height:190px;padding:24px;text-align:left;border:1px solid #363a3e;border-radius:16px;background:linear-gradient(145deg,#22262a,#1a1d20);cursor:pointer;transition:transform .2s,border-color .2s,background .2s,box-shadow .2s;display:flex;flex-direction:column;align-items:flex-start;gap:13px;color:var(--text);font:inherit}
+.tool-card:hover{transform:translateY(-4px);border-color:#a88c5b;background:linear-gradient(145deg,#292b2c,#202225);box-shadow:0 14px 32px #0005}
+.tool-card .tool-icon{width:49px;height:49px;display:grid;place-items:center;border-radius:13px;background:#383329;color:#e1c58e;font-size:23px;flex-shrink:0}
+.tool-card:nth-child(2) .tool-icon{background:#293b3a;color:#9ac7b8}
+.tool-card:nth-child(3) .tool-icon{background:#3a303b;color:#d0a8d6}
+.tool-card:nth-child(4) .tool-icon{background:#303747;color:#a9c2e8}
+.tool-card:nth-child(5) .tool-icon{background:#40332b;color:#e4b38a}
+.tool-card:nth-child(6) .tool-icon{background:#303b42;color:#9dcbd8}
+.tool-card:nth-child(7) .tool-icon{background:#3d3830;color:#e5cc9a}
+.tool-card .tool-title{font-size:16px;line-height:1.4;color:#f5f2eb;font-weight:700}
+.tool-card .tool-sub{font-size:12px;line-height:1.55;color:#a9adb1}
+.card-open{margin-top:auto;color:#d8bd88;font-size:10px;font-weight:800;letter-spacing:1.3px}
+details.tool{background:#1b1e22;border:1px solid #363a3e;border-radius:15px;margin:12px 0;overflow:hidden}
+details.tool[open]{border-color:#9b8054;box-shadow:0 12px 32px #0004}
 summary{list-style:none;cursor:pointer;padding:20px;display:flex;align-items:center;gap:15px}
 summary::-webkit-details-marker{display:none}
-.tool-icon{width:43px;height:43px;display:grid;place-items:center;border-radius:12px;background:#1b3456;color:#79baff;font-size:21px;flex-shrink:0}
+.tool-icon{width:43px;height:43px;display:grid;place-items:center;border-radius:12px;background:#383329;color:#e1c58e;font-size:21px;flex-shrink:0}
 .tool-title{font-weight:bold;font-size:16px}
-.tool-sub{font-size:12px;color:#8295b2;margin-top:5px}
-.arrow{margin-left:auto;color:#68adff;font-size:22px}
+.tool-sub{font-size:12px;color:#a6a9ad;margin-top:5px}
+.arrow{margin-left:auto;color:#d9b878;font-size:22px}
 details[open] .arrow{transform:rotate(180deg)}
-.content{padding:22px;border-top:1px solid #263751}
-label{display:block;color:#b9c9df;font-size:13px;margin:15px 0 8px}
-input,textarea,select{width:100%;padding:13px;background:#080f1d;color:#eef4ff;border:1px solid #344762;border-radius:9px;font-size:14px;outline:none}
-input:focus,textarea:focus,select:focus{border-color:#55a6ff}
-textarea{min-height:110px;resize:vertical;line-height:1.5}
-button{border:0;border-radius:9px;padding:13px 19px;background:linear-gradient(100deg,#2879e8,#55adff);color:white;font-weight:bold;cursor:pointer;margin-top:14px}
-button:hover{filter:brightness(1.12)}
-.secondary{background:#253955}
-.output{white-space:pre-wrap;background:#080f1d;border:1px solid #293c57;border-radius:10px;padding:17px;margin-top:17px;line-height:1.7;color:#d7e5fa;min-height:45px;overflow-wrap:anywhere}
+.content{padding:22px;border-top:1px solid #363a3e}
+label{display:block;color:#d0d0ca;font-size:13px;margin:15px 0 8px}
+input,textarea,select{width:100%;padding:13px;background:#121518;color:#f2f1ed;border:1px solid #42474d;border-radius:9px;font-size:14px;outline:none}
+input:focus,textarea:focus,select:focus{border-color:#c4a66f;box-shadow:0 0 0 3px #c4a66f1c}
+textarea{min-height:110px;resize:vertical;line-height:1.6}
+button{border:0;border-radius:9px;padding:13px 19px;background:linear-gradient(110deg,#b18e56,#d6b979);color:#171717;font-weight:800;cursor:pointer;margin-top:14px}
+button:hover{filter:brightness(1.08)}
+.secondary{background:#343a40;color:#f2f0e9;border:1px solid #4a5056}
+.output{white-space:pre-wrap;background:#121518;border:1px solid #343a40;border-radius:10px;padding:17px;margin-top:17px;line-height:1.75;color:#e0e1dd;min-height:45px;overflow-wrap:anywhere}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.small{font-size:12px;color:#8295b2;line-height:1.6}
-footer{text-align:center;color:#657894;padding:30px;font-size:12px}
-@media(max-width:600px){.row{grid-template-columns:1fr}.welcome h1{font-size:21px}.container{padding:16px 12px}summary{padding:15px}.content{padding:15px}}
-
-/* HOME DASHBOARD - PREMIUM CARD GRID */
-#toolDashboard{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:22px 0 35px}
-.tool-card{min-height:178px;padding:22px;text-align:left;border:1px solid #293d5c;border-radius:17px;background:linear-gradient(145deg,#172640,#0e1728);cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
-.tool-card:hover{transform:translateY(-4px);border-color:#5aa8ff;box-shadow:0 12px 30px #0006}
-.tool-card .tool-icon{width:48px;height:48px;font-size:23px}
-.tool-card .tool-title{font-size:16px;line-height:1.35;color:#f2f6ff}
-.tool-card .tool-sub{font-size:12px;line-height:1.5;color:#94a8c5}
-.card-open{margin-top:auto;color:#70b5ff;font-size:12px;font-weight:bold;letter-spacing:.5px}
+footer{text-align:center;color:#85898d;padding:30px;font-size:11px;letter-spacing:1px}
+#backToDashboard{display:none;margin:0 0 18px;background:#30353a;border:1px solid #4b5158;color:#f1eee7}
+#workspaceHeading{display:none;margin:0 0 16px;color:#f3eee3;font-size:22px}
 .workspace-hidden{display:none!important}
-#backToDashboard{display:none;margin:0 0 18px;background:#1a2b45;border:1px solid #365477;color:#b9d9ff}
-#workspaceHeading{display:none;margin:0 0 16px;color:#dceaff;font-size:20px}
 @media(max-width:850px){#toolDashboard{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){#toolDashboard{grid-template-columns:1fr;gap:12px}.tool-card{min-height:135px}}
+@media(max-width:560px){header{align-items:flex-start;gap:8px;flex-direction:column}.container{padding:20px 14px}.welcome{padding:25px 21px}#toolDashboard{grid-template-columns:1fr;gap:12px}.tool-card{min-height:150px;padding:20px}.row{grid-template-columns:1fr}.content{padding:15px}}
 
 </style>
 </head>
