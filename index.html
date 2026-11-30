@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#f5f7ff">
 <title>CODD FRAME AI Studio</title>
 
-<link rel="stylesheet" href="style.css?v=19">
+<link rel="stylesheet" href="style.css?v=20">
 
 
 <style id="codd-frame-light-theme">
@@ -64,7 +64,18 @@ footer{color:#9298a6!important}
  </div>
 </header>
 
-<aside class="studio-sidebar" aria-label="Studio navigation"><div class="sidebar-label">WORKSPACE</div><a class="sidebar-link active" href="#home" onclick="studioGoHome(event)">⌂ <span>Home</span></a><a class="sidebar-link" href="#create" onclick="studioOpenVideo(event)">✦ <span>AI Video Creator</span></a><div class="sidebar-label sidebar-tools-label">YOUR TOOLS</div><div id="sidebarTools"></div><div class="sidebar-bottom"><span class="sidebar-dot"></span> CODD FRAME STUDIO <small>CREATOR WORKSPACE</small></div></aside>
+<aside class="studio-sidebar" aria-label="Studio navigation"><div class="sidebar-label">WORKSPACE</div><a class="sidebar-link active" href="#home" onclick="studioGoHome(event)">⌂ <span>Home</span></a><a class="sidebar-link" href="#create" onclick="studioOpenVideo(event)">✦ <span>AI Video Creator</span></a><div class="sidebar-label sidebar-tools-label">YOUR TOOLS</div>
+<div id="sidebarTools" class="sidebar-tools-list">
+<button type="button" class="sidebar-tool-link" onclick="studioOpenTool(0)">01 · Name to Story Generator</button>
+<button type="button" class="sidebar-tool-link" onclick="studioOpenTool(1)">02 · Intelligent Scene Generator</button>
+<button type="button" class="sidebar-tool-link" onclick="studioOpenTool(2)">03 · Character Consistency Builder</button>
+<button type="button" class="sidebar-tool-link" onclick="studioOpenTool(3)">04 · Cinematic Scene Builder</button>
+<button type="button" class="sidebar-tool-link" onclick="studioOpenTool(4)">05 · Sound &amp; Editing Planner</button>
+<button type="button" class="sidebar-tool-link" onclick="studioOpenTool(5)">06 · Automatic Story to Video</button>
+<button type="button" class="sidebar-tool-link" onclick="studioOpenTool(6)">07 · Complete Production Prompt</button>
+<button type="button" class="sidebar-tool-link" onclick="studioOpenTool(7)">08 · Video Creator &amp; 4K Export</button>
+<button type="button" class="sidebar-tool-link" onclick="studioOpenTool(8)">09 · ChatGPT Creative Assistant</button>
+</div><div class="sidebar-bottom"><span class="sidebar-dot"></span> CODD FRAME STUDIO <small>CREATOR WORKSPACE</small></div></aside>
 <div class="container" id="home">
  <section class="cf-home-chat" id="cfHomeChat">
   <div class="cf-home-greeting">
@@ -387,7 +398,7 @@ footer{color:#9298a6!important}
  <footer>CODD FRAME AI STUDIO · CREATIVE PRODUCTION WORKSPACE</footer>
 </div>
 
-<script src="script.js?v=14" defer></script>
+<script src="script.js?v=15" defer></script>
 
 </body>
 </html>
