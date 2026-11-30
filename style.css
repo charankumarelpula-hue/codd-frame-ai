@@ -295,3 +295,40 @@ details.tool>summary .tool-icon{width:44px!important;height:44px!important;borde
  .cf-composer-controls select{max-width:145px}
  .cf-home-suggestions{justify-content:flex-start}
 }
+
+
+/* Sidebar refinement: clearer typography, spacing and colourful tool markers */
+@media(min-width:761px){
+ .studio-sidebar{width:252px!important;padding:23px 13px 18px!important}
+ .container{padding-left:278px!important}
+}
+.sidebar-label{font-size:10px!important;letter-spacing:1.9px!important;padding:0 12px 12px!important;color:#9298aa!important}
+.sidebar-tools-label{margin-top:24px!important}
+.sidebar-link,.sidebar-tool-link{
+ font-size:13px!important;font-weight:650!important;line-height:1.35!important;
+ min-height:42px!important;padding:10px 12px!important;gap:11px!important;
+ border-radius:9px!important;color:#596176!important;
+ transition:background .18s ease,color .18s ease,transform .18s ease!important
+}
+.sidebar-tool-link{
+ font-size:12px!important;font-weight:600!important;min-height:39px!important;
+ padding:9px 12px!important;color:#626b7f!important
+}
+.sidebar-link:hover,.sidebar-tool-link:hover{
+ background:#f4f2ff!important;color:#594ba9!important;transform:translateX(2px)!important
+}
+.sidebar-link.active{
+ background:#efedff!important;color:#5548a5!important;
+ box-shadow:inset 3px 0 #8b7be0!important;font-weight:750!important
+}
+.sidebar-tool-link:before{
+ flex:0 0 9px!important;width:9px!important;height:9px!important;
+ border-radius:4px!important;margin-right:3px!important;
+ box-shadow:0 0 0 4px rgba(145,132,220,.09)!important
+}
+.sidebar-bottom{font-size:10px!important;letter-spacing:1.3px!important}
+.sidebar-bottom small{font-size:9px!important}
+@media(max-width:760px){
+ .studio-sidebar{width:66px!important;padding:18px 7px!important}
+ .sidebar-link{font-size:19px!important;min-height:44px!important}
+}
