@@ -484,7 +484,8 @@ document.querySelectorAll("details.tool").forEach(function(item){
   card.querySelector(".tool-sub").textContent=subtitle?subtitle.textContent:"Create your project";
   dashboard.appendChild(card);
   if(sidebar){
-   var sideLink=document.createElement("button");sideLink.type="button";sideLink.className="sidebar-tool-link";sideLink.textContent=(index+1<10?"0":"")+(index+1)+"  "+(title?title.textContent.replace(/^[0-9]+/,"").replace(/^[ ·.-]+/,"").trim():"Creative Tool");
+   var cleanToolTitle=title?title.textContent.replace(/^\s*\d{1,2}\s*(?:[·.\-–—:]\s*)?/,"").trim():"Creative Tool";
+   sideLink.textContent=(index+1<10?"0":"")+(index+1)+"  "+cleanToolTitle;
    sideLink.addEventListener("click",function(){card.click();document.querySelectorAll(".sidebar-link").forEach(function(x){x.classList.remove("active");});});
    sidebar.appendChild(sideLink);
   }
@@ -725,7 +726,7 @@ async function vcAiRequest(path,options){
  if(!base||!token)throw new Error("Open Connect AI services on the Home page and enter your Cloudflare Worker URL and App Access Token.");
  var response=await fetch(base+path,Object.assign({headers:{"Content-Type":"application/json","X-App-Token":token}},options||{}));
  var data=await response.json().catch(function(){return {};});
- if(!response.ok)throw new Error(data.error||data.message||("Backend error "+response.status));
+ if(!response.ok){var detail=data.error||data.message||("Backend error "+response.status);if(response.status===504)detail="fal returned 504 Gateway Timeout. The video job did not start in time or fal is temporarily busy. Wait 1–2 minutes and try again; do not click repeatedly. Details: "+detail;throw new Error(detail+" (HTTP "+response.status+")");}
  return data;
 }
 function vcAiPrompt(scene,index){
