@@ -26,7 +26,17 @@ function json(data, status, headers) {
   });
 }
 async function readJson(response) {
-  return response.json().catch(() => ({}));
+  const raw = await response.text().catch(() => "");
+  if (!raw) return {};
+  try { return JSON.parse(raw); }
+  catch (_) { return { error: raw.slice(0, 1200) }; }
+}
+function falError(response, data, operation) {
+  const message = data && (data.detail || data.error || data.message);
+  if (response.status === 504) {
+    return operation + " timed out at fal (504). This usually means the model runner did not become available in time or fal is temporarily overloaded. Wait briefly and submit once again.";
+  }
+  return message ? String(message) : operation + " failed at fal with HTTP " + response.status + ".";
 }
 function extractOutputText(data) {
   if (typeof data.output_text === "string") return data.output_text;
@@ -94,7 +104,9 @@ export default {
             enable_prompt_expansion: true, enable_safety_checker: true
           })
         });
-        return json(await readJson(response), response.status, cors);
+        const data = await readJson(response);
+        if (!response.ok) return json({ error: falError(response, data, "Video request submission"), upstream_status: response.status, timeout_type: response.headers.get("X-Fal-Request-Timeout-Type") || null }, response.status, cors);
+        return json(data, response.status, cors);
       }
 
       if (url.pathname === "/api/status" && request.method === "GET") {
@@ -103,7 +115,9 @@ export default {
         const response = await fetch(FAL_BASE + "/requests/" + encodeURIComponent(id) + "/status", {
           headers: { "Authorization": "Key " + env.FAL_KEY }
         });
-        return json(await readJson(response), response.status, cors);
+        const data = await readJson(response);
+        if (!response.ok) return json({ error: falError(response, data, "Video status check"), upstream_status: response.status }, response.status, cors);
+        return json(data, response.status, cors);
       }
 
       if (url.pathname === "/api/result" && request.method === "GET") {
@@ -112,7 +126,9 @@ export default {
         const response = await fetch(FAL_BASE + "/requests/" + encodeURIComponent(id), {
           headers: { "Authorization": "Key " + env.FAL_KEY }
         });
-        return json(await readJson(response), response.status, cors);
+        const data = await readJson(response);
+        if (!response.ok) return json({ error: falError(response, data, "Video result retrieval"), upstream_status: response.status }, response.status, cors);
+        return json(data, response.status, cors);
       }
       return json({ error: "Not found." }, 404, cors);
     } catch (error) {
