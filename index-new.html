@@ -41,6 +41,21 @@ button:hover{filter:brightness(1.12)}
 .small{font-size:12px;color:#8295b2;line-height:1.6}
 footer{text-align:center;color:#657894;padding:30px;font-size:12px}
 @media(max-width:600px){.row{grid-template-columns:1fr}.welcome h1{font-size:21px}.container{padding:16px 12px}summary{padding:15px}.content{padding:15px}}
+
+/* HOME DASHBOARD - PREMIUM CARD GRID */
+#toolDashboard{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:22px 0 35px}
+.tool-card{min-height:178px;padding:22px;text-align:left;border:1px solid #293d5c;border-radius:17px;background:linear-gradient(145deg,#172640,#0e1728);cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.tool-card:hover{transform:translateY(-4px);border-color:#5aa8ff;box-shadow:0 12px 30px #0006}
+.tool-card .tool-icon{width:48px;height:48px;font-size:23px}
+.tool-card .tool-title{font-size:16px;line-height:1.35;color:#f2f6ff}
+.tool-card .tool-sub{font-size:12px;line-height:1.5;color:#94a8c5}
+.card-open{margin-top:auto;color:#70b5ff;font-size:12px;font-weight:bold;letter-spacing:.5px}
+.workspace-hidden{display:none!important}
+#backToDashboard{display:none;margin:0 0 18px;background:#1a2b45;border:1px solid #365477;color:#b9d9ff}
+#workspaceHeading{display:none;margin:0 0 16px;color:#dceaff;font-size:20px}
+@media(max-width:850px){#toolDashboard{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){#toolDashboard{grid-template-columns:1fr;gap:12px}.tool-card{min-height:135px}}
+
 </style>
 </head>
 
@@ -56,7 +71,10 @@ footer{text-align:center;color:#657894;padding:30px;font-size:12px}
   <p>Your creative workspace for cinematic storytelling, characters, scenes, camera direction, sound design and video prompts.</p>
  </div>
 
- <div class="section-label">YOUR CREATIVE WORKSPACE</div>
+ <div class="section-label">SELECT A CREATIVE TOOL</div>
+ <div id="toolDashboard" aria-label="Creative tools"></div>
+ <button id="backToDashboard" type="button">← BACK TO ALL TOOLS</button>
+ <h2 id="workspaceHeading"></h2>
 
  <details class="tool" open>
   <summary>
@@ -352,6 +370,49 @@ document.querySelectorAll("details.tool").forEach(function(item){
   }
  });
 });
+
+/* HOME PAGE CARD NAVIGATION */
+(function(){
+ var dashboard=document.getElementById("toolDashboard");
+ var back=document.getElementById("backToDashboard");
+ var heading=document.getElementById("workspaceHeading");
+ var tools=Array.prototype.slice.call(document.querySelectorAll("details.tool"));
+ if(!dashboard || !tools.length)return;
+ tools.forEach(function(tool,index){
+  var summary=tool.querySelector("summary");
+  var title=summary.querySelector(".tool-title");
+  var subtitle=summary.querySelector(".tool-sub");
+  var icon=summary.querySelector(".tool-icon");
+  var card=document.createElement("button");
+  card.type="button";
+  card.className="tool-card";
+  card.innerHTML='<span class="tool-icon"></span><span class="tool-title"></span><span class="tool-sub"></span><span class="card-open">OPEN STUDIO →</span>';
+  card.querySelector(".tool-icon").textContent=icon?icon.textContent:"✦";
+  card.querySelector(".tool-title").textContent=title?title.textContent:"Creative Tool";
+  card.querySelector(".tool-sub").textContent=subtitle?subtitle.textContent:"Create your project";
+  dashboard.appendChild(card);
+  tool.classList.add("workspace-hidden");
+  tool.open=false;
+  card.addEventListener("click",function(){
+   tools.forEach(function(other){other.classList.add("workspace-hidden");other.open=false;});
+   tool.classList.remove("workspace-hidden");
+   tool.open=true;
+   dashboard.style.display="none";
+   back.style.display="inline-block";
+   heading.textContent=title?title.textContent:"Creative Workspace";
+   heading.style.display="block";
+   window.scrollTo(0,0);
+  });
+ });
+ back.addEventListener("click",function(){
+  tools.forEach(function(tool){tool.classList.add("workspace-hidden");tool.open=false;});
+  dashboard.style.display="grid";
+  back.style.display="none";
+  heading.style.display="none";
+  window.scrollTo(0,0);
+ });
+})();
+
 </script>
 </body>
 </html>
