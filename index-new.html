@@ -224,6 +224,82 @@ document.getElementById('fullOutput').textContent=
 }
 
 </script>
+  function generateSmartScenes(){
+
+const story=document.getElementById("smartStory").value.trim();
+const character=document.getElementById("smartCharacter").value.trim();
+const seconds=parseInt(document.getElementById("smartSceneDuration").value);
+
+if(!story){
+alert("Please enter your complete story!");
+return;
+}
+
+const sentences=story.match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[story];
+let output="CODD FRAME - INTELLIGENT SCENE PRODUCTION\n";
+output+="========================================\n\n";
+output+="CHARACTER CONSISTENCY:\n"+character+"\n\n";
+
+let scene=1;
+
+sentences.forEach((sentence)=>{
+
+const action=sentence.trim();
+if(!action)return;
+
+output+="SCENE "+scene+"\n";
+output+="DURATION: "+seconds+" seconds\n\n";
+
+output+="VIDEO PROMPT:\n";
+output+=action+"\n";
+output+="Character: "+character+"\n";
+output+="Create cinematic 3D animation, detailed environment, natural body movement, expressive faces, realistic physics, smooth camera movement, professional lighting and consistent character design.\n\n";
+
+output+="CAMERA:\n";
+output+=scene%3===1?"Wide cinematic establishing shot with slow tracking.":scene%3===2?"Emotional close-up with gentle camera movement.":"Dynamic low-angle cinematic action shot.";
+output+="\n\n";
+
+output+="LIGHTING:\n";
+output+="Use lighting that matches the emotion, location and time of day.\n\n";
+
+output+="SOUND EFFECTS:\n";
+output+="Synchronize footsteps, environmental ambience, action Foley and object sounds with visible actions.\n\n";
+
+output+="BACKGROUND MUSIC:\n";
+output+="Use original cinematic music matching the scene emotion. Adjust intensity to the action.\n\n";
+
+output+="TRANSITION:\n";
+output+="Use a smooth cinematic transition to the next scene.\n\n";
+
+output+="----------------------------------------\n\n";
+
+scene++;
+});
+
+output+="TOTAL SCENES: "+(scene-1);
+output+="\nCHARACTER IDENTITY MUST REMAIN CONSISTENT THROUGHOUT.";
+document.getElementById("smartSceneOutput").textContent=output;
+}
+
+function copySmartScenes(){
+
+const text=document.getElementById("smartSceneOutput").textContent;
+
+if(!text||text.includes("will appear here")){
+alert("Generate scenes first!");
+return;
+}
+
+if(navigator.clipboard){
+navigator.clipboard.writeText(text).then(()=>{
+alert("All scene prompts copied!");
+}).catch(()=>{
+alert("Please select the output and press Ctrl+C.");
+});
+}else{
+alert("Please select the output and press Ctrl+C.");
+}
+}
   function autoStoryVideo(){
 
 const idea=document.getElementById("autoIdea").value.trim();
