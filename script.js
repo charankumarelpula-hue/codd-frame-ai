@@ -452,6 +452,8 @@ document.querySelectorAll("details.tool").forEach(function(item){
  var heading=document.getElementById("workspaceHeading");
  var tools=Array.prototype.slice.call(document.querySelectorAll("details.tool"));
  if(!dashboard || !tools.length)return;
+ var sidebar=document.getElementById("sidebarTools");
+
  tools.forEach(function(tool,index){
   var summary=tool.querySelector("summary");
   var title=summary.querySelector(".tool-title");
@@ -465,6 +467,11 @@ document.querySelectorAll("details.tool").forEach(function(item){
   card.querySelector(".tool-title").textContent=title?title.textContent:"Creative Tool";
   card.querySelector(".tool-sub").textContent=subtitle?subtitle.textContent:"Create your project";
   dashboard.appendChild(card);
+  if(sidebar){
+   var sideLink=document.createElement("button");sideLink.type="button";sideLink.className="sidebar-tool-link";sideLink.textContent=(index+1<10?"0":"")+(index+1)+"  "+(title?title.textContent.replace(/^\\d+ · /,""):"Creative Tool");
+   sideLink.addEventListener("click",function(){card.click();document.querySelectorAll(".sidebar-link").forEach(function(x){x.classList.remove("active");});});
+   sidebar.appendChild(sideLink);
+  }
   tool.classList.add("workspace-hidden");
   tool.open=false;
   card.addEventListener("click",function(){
@@ -755,4 +762,18 @@ async function vcGenerateAI(){
  }catch(error){
   vcSetStatus("AI generation stopped: "+error.message);
  }finally{button.disabled=false;}
+}
+
+
+function studioGoHome(event){
+ if(event)event.preventDefault();
+ var back=document.getElementById("backToDashboard");if(back)back.click();
+ document.querySelectorAll(".sidebar-link").forEach(function(x){x.classList.remove("active");});
+ var home=document.querySelector('.sidebar-link[href="#home"]');if(home)home.classList.add("active");
+}
+function studioOpenVideo(event){
+ if(event)event.preventDefault();
+ var cards=document.querySelectorAll("#toolDashboard .tool-card");if(cards[7])cards[7].click();
+ document.querySelectorAll(".sidebar-link").forEach(function(x){x.classList.remove("active");});
+ var link=document.querySelector('.sidebar-link[href="#create"]');if(link)link.classList.add("active");
 }
