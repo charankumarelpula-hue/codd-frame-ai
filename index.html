@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#f5f7ff">
 <title>CODD FRAME AI Studio</title>
 
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 
 </head>
 
@@ -241,10 +241,45 @@
   </div>
  </details>
 
+
+ <details class="tool">
+  <summary>
+   <div class="tool-icon">▶</div>
+   <div><div class="tool-title">08 · Video Creator & 4K Export</div><div class="tool-sub">Automatic or manual scene assembly with 4K video download</div></div>
+   <div class="arrow">⌄</div>
+  </summary>
+  <div class="content">
+   <div class="video-creator-note"><strong>How this works:</strong> Add your own scene images or video clips (including clips made with an AI video service). Automatic mode arranges them against your story; Manual mode lets you reorder scenes. This editor assembles and exports your media locally in the browser. It does not generate AI footage from text by itself.</div>
+   <label>Creation Mode</label>
+   <select id="vcMode" onchange="vcModeChanged()"><option value="automatic">⚡ Automatic — split story and arrange media in order</option><option value="manual">🎛 Manual — arrange and edit scenes yourself</option></select>
+   <label>Story / Scene Description</label>
+   <textarea id="vcStory" placeholder="Paste your story. Use separate paragraphs for separate scenes, or let Automatic mode split it..."></textarea>
+   <div class="row">
+    <div><label>Export Resolution</label><select id="vcResolution"><option value="4k">4K UHD — 3840 × 2160</option><option value="1080">Full HD — 1920 × 1080</option><option value="720">HD — 1280 × 720</option></select></div>
+    <div><label>Video Format</label><select id="vcRatio"><option value="16:9">16:9 Widescreen</option><option value="9:16">9:16 Vertical</option></select></div>
+   </div>
+   <label>Add Scene Media (images / videos)</label>
+   <input id="vcFiles" type="file" accept="image/*,video/*" multiple onchange="vcLoadFiles(event)">
+   <p class="video-creator-help">Choose scene images or video clips in story order. For best results, use short clips or images prepared for each scene. Supported export in this browser is WebM; MP4 conversion is not built in.</p>
+   <div class="row">
+    <button type="button" onclick="vcBuildScenes()">BUILD SCENES FROM STORY</button>
+    <button type="button" class="secondary" onclick="vcClear()">CLEAR PROJECT</button>
+   </div>
+   <div id="vcSceneList" class="vc-scene-list">Your scene list will appear here after you add media and build scenes.</div>
+   <div class="vc-preview-wrap"><canvas id="vcPreview" width="960" height="540"></canvas><div id="vcPreviewLabel">PREVIEW</div></div>
+   <div class="row">
+    <button type="button" onclick="vcPreviewPlay()">▶ PREVIEW VIDEO</button>
+    <button type="button" onclick="vcExport()">⬇ EXPORT VIDEO</button>
+   </div>
+   <div id="vcStatus" class="output" aria-live="polite">Ready. Add media files, then build your scenes.</div>
+   <a id="vcDownload" class="vc-download" style="display:none" download="codd-frame-video-4k.webm">DOWNLOAD EXPORTED VIDEO</a>
+  </div>
+ </details>
+
  <footer>CODD FRAME AI STUDIO · CREATIVE PRODUCTION WORKSPACE</footer>
 </div>
 
-<script src="script.js?v=4" defer></script>
+<script src="script.js?v=5" defer></script>
 
 </body>
 </html>
