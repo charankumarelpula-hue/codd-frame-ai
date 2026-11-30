@@ -784,12 +784,17 @@ async function vcGenerateAI(){
 
 function studioGoHome(event){
  if(event)event.preventDefault();
- var back=document.getElementById("backToDashboard");if(back)back.click();
+ document.querySelectorAll("details.tool").forEach(function(tool){tool.classList.add("workspace-hidden");tool.open=false;});
+ var dashboard=document.getElementById("toolDashboard");if(dashboard)dashboard.style.display="none";
+ var back=document.getElementById("backToDashboard");if(back)back.style.display="none";
+ var heading=document.getElementById("workspaceHeading");if(heading)heading.style.display="none";
+ var homeChat=document.getElementById("cfHomeChat");if(homeChat)homeChat.style.display="block";
  document.querySelectorAll(".sidebar-link").forEach(function(x){x.classList.remove("active");});
  var home=document.querySelector('.sidebar-link[href="#home"]');if(home)home.classList.add("active");
 }
 function studioOpenVideo(event){
  if(event)event.preventDefault();
+ var homeChat=document.getElementById("cfHomeChat");if(homeChat)homeChat.style.display="none";
  var cards=document.querySelectorAll("#toolDashboard .tool-card");if(cards[7])cards[7].click();
  document.querySelectorAll(".sidebar-link").forEach(function(x){x.classList.remove("active");});
  var link=document.querySelector('.sidebar-link[href="#create"]');if(link)link.classList.add("active");
@@ -814,4 +819,10 @@ async function cfSendChat(){
  }catch(error){
   status.textContent="ChatGPT connection error: "+error.message;
  }finally{button.disabled=false;}
+}
+
+
+function cfUseSuggestion(text){
+ var input=document.getElementById("cfChatInput");
+ if(input){input.value=text;input.focus();}
 }
