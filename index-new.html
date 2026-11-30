@@ -4,497 +4,354 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d18">
 <title>CODD FRAME AI Studio</title>
 
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#090d18;color:#eef2ff;font-family:Arial,sans-serif}
-header{padding:20px;background:#111827;border-bottom:1px solid #263248}
-header h1{margin:0;color:#60a5fa}
-header p{color:#94a3b8}
-main{padding:18px;max-width:1000px;margin:auto}
-.box{background:#111827;border:1px solid #263248;border-radius:12px;padding:18px;margin-bottom:16px}
-h2{color:#60a5fa}
-label{display:block;margin:12px 0 6px}
-input,textarea,select{width:100%;padding:12px;border-radius:8px;border:1px solid #334155;background:#0b1220;color:white}
-textarea{min-height:110px}
-button{background:#2563eb;color:white;border:0;border-radius:8px;padding:12px 18px;margin-top:12px;cursor:pointer;font-weight:bold}
-button:hover{background:#3b82f6}
-.output{white-space:pre-wrap;overflow-wrap:anywhere;background:#0b1220;border:1px solid #334155;border-radius:8px;padding:14px;margin-top:12px;min-height:80px}
+body{margin:0;background:#080d18;color:#e8edf7;font-family:Arial,sans-serif}
+header{padding:24px 5%;background:linear-gradient(120deg,#111d35,#0b1222);border-bottom:1px solid #25344e}
+.brand{font-size:27px;font-weight:900;letter-spacing:3px}
+.brand span{color:#55a6ff}
+.tagline{color:#8496b5;font-size:12px;margin-top:7px;letter-spacing:2px}
+.container{max-width:1100px;margin:auto;padding:25px 18px}
+.welcome{padding:28px;border:1px solid #263b5b;border-radius:18px;background:linear-gradient(120deg,#142440,#101827);margin-bottom:25px}
+.welcome h1{font-size:25px;margin:0 0 10px}
+.welcome p{color:#9eafc9;line-height:1.6;margin:0}
+.section-label{font-size:12px;color:#65aaff;font-weight:bold;letter-spacing:2px;margin:25px 0 12px}
+details.tool{background:#101a2b;border:1px solid #263751;border-radius:14px;margin:12px 0;overflow:hidden;transition:.2s}
+details.tool[open]{border-color:#428ff0;box-shadow:0 8px 25px #0005}
+summary{list-style:none;cursor:pointer;padding:20px;display:flex;align-items:center;gap:15px}
+summary::-webkit-details-marker{display:none}
+.tool-icon{width:43px;height:43px;display:grid;place-items:center;border-radius:12px;background:#1b3456;color:#79baff;font-size:21px;flex-shrink:0}
+.tool-title{font-weight:bold;font-size:16px}
+.tool-sub{font-size:12px;color:#8295b2;margin-top:5px}
+.arrow{margin-left:auto;color:#68adff;font-size:22px}
+details[open] .arrow{transform:rotate(180deg)}
+.content{padding:22px;border-top:1px solid #263751}
+label{display:block;color:#b9c9df;font-size:13px;margin:15px 0 8px}
+input,textarea,select{width:100%;padding:13px;background:#080f1d;color:#eef4ff;border:1px solid #344762;border-radius:9px;font-size:14px;outline:none}
+input:focus,textarea:focus,select:focus{border-color:#55a6ff}
+textarea{min-height:110px;resize:vertical;line-height:1.5}
+button{border:0;border-radius:9px;padding:13px 19px;background:linear-gradient(100deg,#2879e8,#55adff);color:white;font-weight:bold;cursor:pointer;margin-top:14px}
+button:hover{filter:brightness(1.12)}
+.secondary{background:#253955}
+.output{white-space:pre-wrap;background:#080f1d;border:1px solid #293c57;border-radius:10px;padding:17px;margin-top:17px;line-height:1.7;color:#d7e5fa;min-height:45px;overflow-wrap:anywhere}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.small{font-size:12px;color:#8295b2;line-height:1.6}
+footer{text-align:center;color:#657894;padding:30px;font-size:12px}
+@media(max-width:600px){.row{grid-template-columns:1fr}.welcome h1{font-size:21px}.container{padding:16px 12px}summary{padding:15px}.content{padding:15px}}
 </style>
 </head>
 
 <body>
-
 <header>
-<h1>CODD FRAME AI STUDIO</h1>
-<p>Free Creative Studio | Story • Scenes • Camera • Cinematic Prompts</p>
+ <div class="brand">CODD <span>FRAME</span></div>
+ <div class="tagline">AI CREATIVE PRODUCTION STUDIO</div>
 </header>
 
-<main>
+<div class="container">
+ <div class="welcome">
+  <h1>Create Stories. Build Worlds. Make Cinema.</h1>
+  <p>Your creative workspace for cinematic storytelling, characters, scenes, camera direction, sound design and video prompts.</p>
+ </div>
 
-<div class="box">
-<h2>🎥 INTELLIGENT SCENE GENERATOR</h2>
+ <div class="section-label">YOUR CREATIVE WORKSPACE</div>
 
-<label>Complete Story</label>
-<textarea id="smartStory" placeholder="Paste your complete story here..."></textarea>
+ <details class="tool" open>
+  <summary>
+   <div class="tool-icon">✦</div>
+   <div><div class="tool-title">01 · Name to Story Generator</div><div class="tool-sub">Enter a name or idea and create a complete story</div></div>
+   <div class="arrow">⌄</div>
+  </summary>
+  <div class="content">
+   <label>Story Name / Main Character Name</label>
+   <input id="storyName" placeholder="Example: Mango, The Last Forest, A Lost Boy">
+   <label>Story Idea (optional)</label>
+   <textarea id="storyIdea" placeholder="Example: A little jackal discovers a mysterious glowing stone in a forest..."></textarea>
+   <div class="row">
+    <div>
+     <label>Story Genre</label>
+     <select id="genre">
+      <option>Emotional Mystery</option>
+      <option>Adventure</option>
+      <option>Fantasy</option>
+      <option>Thriller</option>
+      <option>Comedy</option>
+      <option>Horror</option>
+      <option>Inspirational</option>
+      <option>Animal Story</option>
+     </select>
+    </div>
+    <div>
+     <label>Video Duration</label>
+     <select id="duration">
+      <option value="30 seconds">30 Seconds</option>
+      <option value="60 seconds">60 Seconds</option>
+      <option value="3 minutes">3 Minutes</option>
+      <option value="5 minutes">5 Minutes</option>
+      <option value="10 minutes">10 Minutes</option>
+      <option value="15 minutes">15 Minutes</option>
+     </select>
+    </div>
+   </div>
+   <div class="row">
+    <div>
+     <label>Story Language</label>
+     <select id="language"><option>English</option><option>Telugu</option></select>
+    </div>
+    <div>
+     <label>Video Format</label>
+     <select id="format"><option>9:16 Vertical</option><option>16:9 Widescreen</option></select>
+    </div>
+   </div>
+   <button onclick="makeStory()">✦ Generate Complete Story</button>
+   <button class="secondary" onclick="copy('storyOutput')">Copy Story</button>
+   <div class="output" id="storyOutput">Your generated story will appear here.</div>
+  </div>
+ </details>
 
-<label>Character Master Description</label>
-<textarea id="smartCharacter" placeholder="Describe your character exactly..."></textarea>
+ <details class="tool">
+  <summary>
+   <div class="tool-icon">▤</div>
+   <div><div class="tool-title">02 · Intelligent Scene Generator</div><div class="tool-sub">Convert your story into cinematic scenes</div></div>
+   <div class="arrow">⌄</div>
+  </summary>
+  <div class="content">
+   <label>Paste Your Story</label>
+   <textarea id="sceneStory" placeholder="Paste your complete story here..."></textarea>
+   <label>Camera Angle</label>
+   <select id="sceneCamera">
+    <option>Automatic Cinematic Variety</option>
+    <option>Wide Shot</option><option>Close-Up</option><option>Extreme Close-Up</option>
+    <option>Low Angle</option><option>High Angle</option><option>Bird's Eye View</option>
+    <option>Over The Shoulder</option><option>Point Of View</option><option>Dutch Angle</option>
+   </select>
+   <button onclick="makeScenes()">Generate Scene Breakdown</button>
+   <button class="secondary" onclick="copy('sceneOutput')">Copy Scenes</button>
+   <div class="output" id="sceneOutput">Scene breakdown will appear here.</div>
+  </div>
+ </details>
 
-<label>Scene Duration</label>
-<select id="smartSceneDuration">
-<option value="5">5 Seconds</option>
-<option value="10" selected>10 Seconds</option>
-<option value="15">15 Seconds</option>
-</select>
+ <details class="tool">
+  <summary>
+   <div class="tool-icon">♟</div>
+   <div><div class="tool-title">03 · Character Consistency Builder</div><div class="tool-sub">Create detailed recurring character descriptions</div></div>
+   <div class="arrow">⌄</div>
+  </summary>
+  <div class="content">
+   <label>Character Name</label>
+   <input id="charName" placeholder="Example: Mango">
+   <label>Character Type and Appearance</label>
+   <textarea id="charDetails" placeholder="Example: A skinny golden-brown jackal with amber eyes, white chest and a torn red scarf."></textarea>
+   <label>Visual Style</label>
+   <select id="charStyle"><option>Cinematic 3D Animation</option><option>Realistic 3D</option><option>Stylized 3D</option><option>2D Animation</option></select>
+   <button onclick="makeCharacter()">Build Character Prompt</button>
+   <button class="secondary" onclick="copy('charOutput')">Copy Prompt</button>
+   <div class="output" id="charOutput">Character prompt will appear here.</div>
+  </div>
+ </details>
 
-<label>Camera Angle</label>
-<select id="smartCameraAngle" class="cameraOptions"></select>
+ <details class="tool">
+  <summary>
+   <div class="tool-icon">◉</div>
+   <div><div class="tool-title">04 · Cinematic Scene Builder</div><div class="tool-sub">Camera angles, movement, lighting and composition</div></div>
+   <div class="arrow">⌄</div>
+  </summary>
+  <div class="content">
+   <label>Describe the Scene</label>
+   <textarea id="cinScene" placeholder="Example: A lonely animal walks through a dark forest during heavy rain..."></textarea>
+   <div class="row">
+    <div><label>Camera Angle</label>
+     <select id="cinCamera">
+      <option>Wide Establishing Shot</option><option>Eye Level</option><option>Low Angle</option>
+      <option>High Angle</option><option>Bird's Eye View</option><option>Worm's Eye View</option>
+      <option>Dutch Angle</option><option>Over The Shoulder</option><option>POV</option>
+      <option>Close-Up</option><option>Extreme Close-Up</option><option>Medium Shot</option>
+     </select>
+    </div>
+    <div><label>Camera Movement</label>
+     <select id="cinMove">
+      <option>Slow Cinematic Push In</option><option>Tracking Shot</option>
+      <option>Pan Left</option><option>Pan Right</option><option>Tilt Up</option>
+      <option>Tilt Down</option><option>Crane Shot</option><option>Orbit Shot</option>
+      <option>Handheld Camera</option><option>Static Camera</option>
+     </select>
+    </div>
+   </div>
+   <label>Lighting</label>
+   <select id="cinLight">
+    <option>Moody Cinematic Lighting</option><option>Golden Hour</option>
+    <option>Moonlight</option><option>Soft Natural Light</option>
+    <option>Dramatic Backlight</option><option>Dark Atmospheric Lighting</option>
+   </select>
+   <button onclick="makeCinematic()">Build Cinematic Prompt</button>
+   <button class="secondary" onclick="copy('cinOutput')">Copy Prompt</button>
+   <div class="output" id="cinOutput">Cinematic prompt will appear here.</div>
+  </div>
+ </details>
 
-<button onclick="generateSmartScenes()">GENERATE SCENE PROMPTS</button>
-<button onclick="copyOutput('smartSceneOutput')">COPY ALL SCENES</button>
+ <details class="tool">
+  <summary>
+   <div class="tool-icon">♫</div>
+   <div><div class="tool-title">05 · Sound & Editing Planner</div><div class="tool-sub">Sound effects, background score and transitions</div></div>
+   <div class="arrow">⌄</div>
+  </summary>
+  <div class="content">
+   <label>Describe the Scene or Action</label>
+   <textarea id="soundScene" placeholder="Example: A door slowly opens and a mysterious shadow appears..."></textarea>
+   <button onclick="makeSound()">Generate Sound Design Plan</button>
+   <button class="secondary" onclick="copy('soundOutput')">Copy Plan</button>
+   <div class="output" id="soundOutput">Sound plan will appear here.</div>
+  </div>
+ </details>
 
-<div class="output" id="smartSceneOutput">Your scene-by-scene prompts will appear here.</div>
+ <details class="tool">
+  <summary>
+   <div class="tool-icon">▣</div>
+   <div><div class="tool-title">06 · Automatic Story to Video</div><div class="tool-sub">Build a complete production workflow from your story</div></div>
+   <div class="arrow">⌄</div>
+  </summary>
+  <div class="content">
+   <label>Paste Story</label>
+   <textarea id="videoStory" placeholder="Paste your story here..."></textarea>
+   <div class="row">
+    <div><label>Camera Style</label>
+     <select id="videoCamera"><option>Cinematic Variety</option><option>Dynamic Action</option><option>Emotional Close-Ups</option><option>Documentary Style</option></select>
+    </div>
+    <div><label>Aspect Ratio</label>
+     <select id="videoRatio"><option>9:16</option><option>16:9</option></select>
+    </div>
+   </div>
+   <button onclick="makeVideoPlan()">Generate Video Production Plan</button>
+   <button class="secondary" onclick="copy('videoOutput')">Copy Production Plan</button>
+   <div class="output" id="videoOutput">Your production plan will appear here.</div>
+  </div>
+ </details>
+
+ <details class="tool">
+  <summary>
+   <div class="tool-icon">✧</div>
+   <div><div class="tool-title">07 · Complete Production Prompt</div><div class="tool-sub">Combine story, visuals, camera, sound and editing</div></div>
+   <div class="arrow">⌄</div>
+  </summary>
+  <div class="content">
+   <label>Project / Story Name</label>
+   <input id="projectName" placeholder="Enter project name">
+   <label>Story or Main Idea</label>
+   <textarea id="projectStory" placeholder="Describe your complete story or video idea..."></textarea>
+   <label>Visual Style</label>
+   <select id="projectStyle"><option>Cinematic 3D Animation</option><option>Photorealistic Cinema</option><option>Stylized 3D Animation</option><option>2D Cinematic Animation</option></select>
+   <button onclick="makeFullPrompt()">Generate Complete Production Prompt</button>
+   <button class="secondary" onclick="copy('fullOutput')">Copy Complete Prompt</button>
+   <div class="output" id="fullOutput">Your complete production prompt will appear here.</div>
+  </div>
+ </details>
+
+ <footer>CODD FRAME AI STUDIO · CREATIVE PRODUCTION WORKSPACE</footer>
 </div>
-
-<div class="box">
-<h2>🎬 AUTOMATIC STORY TO VIDEO</h2>
-
-<label>Story Idea</label>
-<textarea id="autoIdea" placeholder="Enter your story idea..."></textarea>
-
-<label>Main Character</label>
-<textarea id="autoCharacter" placeholder="Describe your main character..."></textarea>
-
-<label>Video Duration</label>
-<select id="autoDuration">
-<option value="30">30 Seconds</option>
-<option value="60" selected>60 Seconds</option>
-<option value="180">3 Minutes</option>
-<option value="300">5 Minutes</option>
-<option value="600">10 Minutes</option>
-<option value="900">15 Minutes</option>
-</select>
-
-<label>Aspect Ratio</label>
-<select id="autoRatio">
-<option>9:16 Vertical</option>
-<option>16:9 Widescreen</option>
-</select>
-
-<label>Visual Style</label>
-<select id="autoStyle">
-<option>Cinematic 3D Animation</option>
-<option>Realistic Cinematic</option>
-<option>Dark Mystery</option>
-<option>Emotional Animation</option>
-<option>Fantasy Adventure</option>
-</select>
-
-<label>Camera Angle</label>
-<select id="autoCameraAngle" class="cameraOptions"></select>
-
-<button onclick="autoStoryVideo()">GENERATE COMPLETE VIDEO PLAN</button>
-<button onclick="copyOutput('autoResult')">COPY ALL PROMPTS</button>
-
-<div class="output" id="autoResult">Your complete video production plan will appear here.</div>
-</div>
-
-<div class="box">
-<h2>🎬 STORY GENERATOR</h2>
-
-<label>Story Idea</label>
-<textarea id="idea" placeholder="Enter your story idea..."></textarea>
-
-<label>Video Style</label>
-<select id="style">
-<option>Cinematic 3D Animation</option>
-<option>Realistic Cinema</option>
-<option>Dark Mystery</option>
-<option>Emotional Animation</option>
-<option>Fantasy Adventure</option>
-</select>
-
-<label>Video Format</label>
-<select id="format">
-<option>9:16 Vertical Shorts</option>
-<option>16:9 Cinematic</option>
-</select>
-
-<label>Video Duration</label>
-<select id="duration">
-<option>30 Seconds</option>
-<option>60 Seconds</option>
-<option>3 Minutes</option>
-<option>5 Minutes</option>
-<option>10 Minutes</option>
-<option>15 Minutes</option>
-</select>
-
-<button onclick="generateStory()">GENERATE STORY PLAN</button>
-<div class="output" id="storyOutput">Your story plan will appear here.</div>
-</div>
-
-<div class="box">
-<h2>🧬 CHARACTER CONSISTENCY BUILDER</h2>
-
-<label>Character Name</label>
-<input id="charName" placeholder="Character name">
-
-<label>Character Appearance</label>
-<textarea id="charLook" placeholder="Describe face, body, clothes, colors, age, features..."></textarea>
-
-<button onclick="generateCharacter()">CREATE CHARACTER MASTER PROMPT</button>
-<div class="output" id="charOutput">Character prompt will appear here.</div>
-</div>
-
-<div class="box">
-<h2>🎞️ CINEMATIC SCENE BUILDER</h2>
-
-<label>Scene Description</label>
-<textarea id="scene" placeholder="Describe what happens in this scene..."></textarea>
-
-<label>Camera Angle</label>
-<select id="camera" class="cameraOptions"></select>
-
-<label>Camera Movement</label>
-<select id="cameraMovement">
-<option>Slow cinematic tracking shot</option>
-<option>Wide establishing shot</option>
-<option>Close-up emotional shot</option>
-<option>Dynamic handheld shot</option>
-<option>Slow dolly zoom</option>
-<option>Low angle cinematic shot</option>
-<option>Crane movement</option>
-<option>Orbit around subject</option>
-<option>Steadicam follow shot</option>
-<option>Static locked camera</option>
-</select>
-
-<button onclick="generateScene()">GENERATE SCENE PROMPT</button>
-<div class="output" id="sceneOutput">Scene prompt will appear here.</div>
-</div>
-
-<div class="box">
-<h2>🔊 SOUND & EDITING PLANNER</h2>
-
-<label>Scene / Action</label>
-<textarea id="soundScene" placeholder="Describe scene action, environment, emotions..."></textarea>
-
-<button onclick="generateSound()">CREATE SOUND DESIGN PLAN</button>
-<div class="output" id="soundOutput">Sound design will appear here.</div>
-</div>
-
-<div class="box">
-<h2>📋 COMPLETE PRODUCTION PROMPT</h2>
-<button onclick="generateFull()">GENERATE FULL PRODUCTION PLAN</button>
-<div class="output" id="fullOutput">Full production plan will appear here.</div>
-</div>
-
-</main>
 
 <script>
-
-// CAMERA ANGLE LIBRARY
-const cameraAngles = [
-"Eye-Level Shot",
-"Low Angle Shot",
-"High Angle Shot",
-"Bird's Eye View",
-"Worm's Eye View",
-"Dutch Angle",
-"Over The Shoulder Shot",
-"Point Of View (POV)",
-"Extreme Close-Up",
-"Close-Up Shot",
-"Medium Shot",
-"Wide Shot",
-"Extreme Wide Shot",
-"Top Down Shot",
-"Three Quarter Angle"
-];
-
-document.querySelectorAll(".cameraOptions").forEach(function(select){
-cameraAngles.forEach(function(angle){
-let option=document.createElement("option");
-option.textContent=angle;
-option.value=angle;
-select.appendChild(option);
-});
-});
-
-function generateStory(){
-
-let idea=document.getElementById("idea").value.trim();
-let style=document.getElementById("style").value;
-let format=document.getElementById("format").value;
-let duration=document.getElementById("duration").value;
-
-if(!idea){alert("Please enter your story idea!");return;}
-
-document.getElementById("storyOutput").textContent=
-"CODD FRAME STORY DEVELOPMENT\n\n"+
-"STORY IDEA: "+idea+
-"\nSTYLE: "+style+
-"\nFORMAT: "+format+
-"\nDURATION: "+duration+
-"\n\nSTORY STRUCTURE:\n"+
-"1. Powerful opening hook\n"+
-"2. Introduce characters and setting\n"+
-"3. Build suspense and emotional connection\n"+
-"4. Unexpected twist\n"+
-"5. Memorable ending\n\n"+
-"Create an original cinematic narrative with natural dialogue, detailed visual storytelling, emotional beats and replay value.";
+function val(id){return document.getElementById(id).value.trim()}
+function put(id,text){document.getElementById(id).textContent=text}
+function copy(id){
+ var text=document.getElementById(id).textContent;
+ if(!text || text.indexOf("will appear here")>=0){alert("First generate the content.");return}
+ if(navigator.clipboard && window.isSecureContext){
+  navigator.clipboard.writeText(text).then(function(){alert("Copied successfully!")}).catch(function(){fallbackCopy(text)});
+ }else{fallbackCopy(text)}
 }
-
-function generateCharacter(){
-
-let name=document.getElementById("charName").value;
-let look=document.getElementById("charLook").value;
-
-document.getElementById("charOutput").textContent=
-"CHARACTER MASTER PROMPT\n\n"+
-"Character name: "+name+
-"\nAppearance: "+look+
-"\n\nMaintain EXACT character identity in every scene. Keep identical facial structure, body proportions, clothing, colors and accessories. No redesign or random costume changes. Cinematic lighting and detailed textures.";
-}
-
-function generateScene(){
-
-let scene=document.getElementById("scene").value;
-let camera=document.getElementById("camera").value;
-let movement=document.getElementById("cameraMovement").value;
-
-if(!scene){alert("Please enter scene description!");return;}
-
-document.getElementById("sceneOutput").textContent=
-"CINEMATIC SCENE GENERATION PROMPT\n\n"+
-"SCENE ACTION: "+scene+
-"\nCAMERA ANGLE: "+camera+
-"\nCAMERA MOVEMENT: "+movement+
-"\n\nCreate a cinematic scene with realistic movement, natural physics, layered environment, detailed lighting, emotional facial expressions and smooth animation. Maintain character consistency.\n\n"+
-"VISUAL QUALITY: Professional cinematic composition, detailed textures, realistic shadows, depth of field and natural motion.\n\n"+
-"NEGATIVE PROMPT: Distorted anatomy, flickering, unnatural movement, visual glitches, inconsistent characters, blurry frames.";
-}
-
-function generateSound(){
-
-let action=document.getElementById("soundScene").value;
-
-document.getElementById("soundOutput").textContent=
-"SOUND DESIGN PLAN\n\n"+
-"SCENE: "+action+
-"\n\n"+
-"1. Environment ambience matching the location.\n"+
-"2. Layered background atmosphere.\n"+
-"3. Foley sounds synchronized with movement.\n"+
-"4. Emotional music at appropriate moments.\n"+
-"5. Impact sounds for dramatic actions.\n"+
-"6. Silence or reduced sound for suspense.\n"+
-"7. Natural audio transitions.\n\n"+
-"AUDIO PROMPT: Design immersive cinematic sound effects, realistic spatial audio, synchronized Foley, environmental ambience and carefully controlled original music.";
-}
-
-function generateFull(){
-
-let idea=document.getElementById("idea").value;
-let style=document.getElementById("style").value;
-let format=document.getElementById("format").value;
-let duration=document.getElementById("duration").value;
-let name=document.getElementById("charName").value;
-let look=document.getElementById("charLook").value;
-let scene=document.getElementById("scene").value;
-let camera=document.getElementById("camera").value;
-let movement=document.getElementById("cameraMovement").value;
-let sound=document.getElementById("soundScene").value;
-
-document.getElementById("fullOutput").textContent=
-"CODD FRAME - COMPLETE PRODUCTION BLUEPRINT\n\n"+
-"STORY: "+idea+
-"\nSTYLE: "+style+
-"\nFORMAT: "+format+
-"\nDURATION: "+duration+
-"\n\nCHARACTER: "+name+
-"\nCHARACTER DESIGN: "+look+
-"\n\nSCENE: "+scene+
-"\nCAMERA ANGLE: "+camera+
-"\nCAMERA MOVEMENT: "+movement+
-"\n\nSOUND DESIGN: "+sound+
-"\n\nPRODUCTION INSTRUCTIONS:\nCreate a compelling cinematic story with individual visual prompts, camera movement, lighting, dialogue, sound effects, music cues and transitions. Maintain character consistency. Include a negative prompt to prevent visual artifacts.";
-}
-
-// INTELLIGENT SCENE GENERATOR
-
-function generateSmartScenes(){
-
-const story=document.getElementById("smartStory").value.trim();
-const character=document.getElementById("smartCharacter").value.trim();
-const seconds=parseInt(document.getElementById("smartSceneDuration").value);
-const camera=document.getElementById("smartCameraAngle").value;
-
-if(!story){alert("Please enter your complete story!");return;}
-
-const sentences=story.match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[story];
-
-let output="CODD FRAME - INTELLIGENT SCENE PRODUCTION\n";
-output+="========================================\n\n";
-output+="CHARACTER CONSISTENCY:\n"+character+"\n\n";
-
-let scene=1;
-
-sentences.forEach(function(sentence){
-
-const action=sentence.trim();
-if(!action)return;
-
-output+="SCENE "+scene+"\n";
-output+="DURATION: "+seconds+" seconds\n\n";
-
-output+="STORY ACTION:\n"+action+"\n\n";
-
-output+="VIDEO PROMPT:\n";
-output+=action+"\n";
-output+="Character: "+character+"\n";
-output+="Cinematic 3D animation, detailed environment, natural body movement, expressive faces, realistic physics, professional lighting and consistent character design.\n\n";
-
-output+="CAMERA ANGLE:\n"+camera+"\n\n";
-
-output+="CAMERA MOVEMENT:\n";
-output+="Use smooth cinematic camera movement suitable for the action.\n\n";
-
-output+="LIGHTING:\n";
-output+="Match the lighting with the emotion, location and time of day.\n\n";
-
-output+="SOUND EFFECTS:\n";
-output+="Synchronize footsteps, environmental ambience, action Foley and object sounds with visible actions.\n\n";
-
-output+="BACKGROUND MUSIC:\n";
-output+="Use original cinematic music matching the scene emotion.\n\n";
-
-output+="TRANSITION:\n";
-output+="Use a smooth cinematic transition to the next scene.\n\n";
-
-output+="----------------------------------------\n\n";
-
-scene++;
-});
-
-output+="TOTAL SCENES: "+(scene-1);
-output+="\nCHARACTER IDENTITY MUST REMAIN CONSISTENT THROUGHOUT.";
-
-document.getElementById("smartSceneOutput").textContent=output;
-}
-
-// AUTOMATIC STORY TO VIDEO
-
-function autoStoryVideo(){
-
-const idea=document.getElementById("autoIdea").value.trim();
-const character=document.getElementById("autoCharacter").value.trim();
-const duration=parseInt(document.getElementById("autoDuration").value);
-const ratio=document.getElementById("autoRatio").value;
-const style=document.getElementById("autoStyle").value;
-const camera=document.getElementById("autoCameraAngle").value;
-
-if(!idea){alert("Please enter your Story Idea!");return;}
-
-const scenes=Math.max(3,Math.ceil(duration/10));
-const sceneTime=Math.floor(duration/scenes);
-
-let result="CODD FRAME - AUTOMATIC STORY TO VIDEO\n";
-result+="====================================\n\n";
-
-result+="STORY IDEA: "+idea+"\n";
-result+="MAIN CHARACTER: "+(character||"Create an original character")+"\n";
-result+="STYLE: "+style+"\n";
-result+="FORMAT: "+ratio+"\n";
-result+="DURATION: "+duration+" seconds\n\n";
-
-result+="CHARACTER MASTER CONSISTENCY PROMPT\n";
-result+="Keep the exact same character identity, face, body proportions, colors, clothing, accessories and voice in every scene.\n\n";
-
-result+="STORY STRUCTURE\n";
-result+="Create an original story with a powerful opening hook, emotional connection, rising suspense, unexpected twist and memorable ending.\n\n";
-
-for(let i=1;i<=scenes;i++){
-
-let start=(i-1)*sceneTime;
-let end=i===scenes?duration:i*sceneTime;
-
-let phase;
-
-if(i===1)phase="Opening hook: Start with a visually powerful and mysterious moment.";
-else if(i===scenes)phase="Finale: Deliver a satisfying, emotional and memorable ending.";
-else if(i===scenes-1)phase="Climax: Reveal the biggest danger, surprise or emotional turning point.";
-else phase="Story development: Advance the plot with meaningful action, character emotion and suspense.";
-
-result+="SCENE "+i+" ("+start+"-"+end+" seconds)\n";
-result+="STORY ACTION: "+phase+"\n\n";
-
-result+="VIDEO PROMPT: "+idea+". "+phase+
-" Feature "+(character||"the same main character")+
-" with consistent appearance. "+style+
-", cinematic composition, natural movement, detailed environment, realistic lighting, expressive emotions, smooth animation, "+ratio+".\n\n";
-
-result+="CAMERA ANGLE: "+camera+"\n";
-result+="CAMERA MOVEMENT: Smooth cinematic camera movement appropriate to the action.\n";
-result+="LIGHTING: Match the atmosphere and emotion of the scene.\n";
-result+="SOUND EFFECTS: Add synchronized footsteps, environmental ambience, action Foley and emotional music where appropriate.\n";
-result+="TRANSITION: Use a smooth cinematic transition into the next scene.\n\n";
-
-result+="----------------------------------------\n\n";
-}
-
-result+="NEGATIVE PROMPT\n";
-result+="Inconsistent characters, changing clothes, distorted faces, extra limbs, flickering, unnatural movement, blurry frames, poor anatomy, random objects, text artifacts, watermark.\n\n";
-
-result+="FINAL EDITING NOTES\n";
-result+="Maintain continuity between scenes. Synchronize sound effects with visible actions. Use cinematic color grading, balanced music and clean transitions. Export in "+ratio+".\n";
-
-document.getElementById("autoResult").textContent=result;
-}
-
-// COPY OUTPUT - OLD BROWSER SUPPORT
-
-function copyOutput(id){
-
-const element=document.getElementById(id);
-const text=element.textContent;
-
-if(!text || text.includes("will appear here")){
-alert("Generate the output first!");
-return;
-}
-
-if(navigator.clipboard && navigator.clipboard.writeText){
-navigator.clipboard.writeText(text).then(function(){
-alert("Copied successfully!");
-}).catch(function(){
-fallbackCopy(text);
-});
-}else{
-fallbackCopy(text);
-}
-}
-
 function fallbackCopy(text){
-
-const area=document.createElement("textarea");
-area.value=text;
-document.body.appendChild(area);
-area.select();
-
-try{
-document.execCommand("copy");
-alert("Copied successfully!");
-}catch(error){
-alert("Copy failed. Please select the output and press Ctrl+C.");
+ var t=document.createElement("textarea");t.value=text;document.body.appendChild(t);t.select();
+ try{document.execCommand("copy");alert("Copied successfully!")}catch(e){alert("Please select and copy the text manually.")}
+ document.body.removeChild(t);
 }
-
-document.body.removeChild(area);
+function makeStory(){
+ var name=val("storyName");
+ if(!name){alert("Enter a story name first.");return}
+ var idea=val("storyIdea");
+ var genre=val("genre"),duration=val("duration"),language=val("language"),format=val("format");
+ var start,conflict,turn,end;
+ if(genre==="Comedy"){
+  start=name+" tries to solve a simple problem, but everything goes hilariously wrong.";
+  conflict="A series of unexpected misunderstandings creates an even bigger mess.";
+  turn="Just when things seem impossible, an accidental discovery changes everything.";
+  end="The chaos ends with an unexpected laugh and a heartwarming surprise.";
+ }else if(genre==="Horror" || genre==="Thriller"){
+  start=name+" discovers something strange in a place everyone else avoids.";
+  conflict="A mysterious presence begins following every move, and the truth becomes more frightening.";
+  turn="A hidden clue reveals that the danger is much closer than anyone imagined.";
+  end="One final revelation changes the meaning of everything that happened.";
+ }else if(genre==="Adventure" || genre==="Fantasy"){
+  start=name+" discovers a secret that opens the door to an unknown world.";
+  conflict="A dangerous journey tests courage, friendship and determination.";
+  turn="An unexpected ally reveals the secret power needed to face the challenge.";
+  end="A brave final decision saves the day, but a new mystery remains.";
+ }else if(genre==="Animal Story"){
+  start=name+" is a small animal living in a beautiful but unpredictable world.";
+  conflict="A sudden danger threatens the forest, and nobody knows how to stop it.";
+  turn="A surprising act of kindness brings unlikely friends together.";
+  end="The friends discover that courage and teamwork can change everything.";
+ }else{
+  start=name+" begins an ordinary day with a dream that seems impossible to achieve.";
+  conflict="An unexpected event changes everything, bringing loss, doubt and a difficult choice.";
+  turn="At the lowest moment, a small discovery reveals a new way forward.";
+  end="A powerful final decision brings an emotional ending and a memorable lesson.";
+ }
+ var story="TITLE: "+name+"\nGENRE: "+genre+"\nDURATION: "+duration+"\nFORMAT: "+format+"\n\nOPENING:\n"+start+"\n\nSTORY IDEA:\n"+(idea||"The story follows "+name+" through an unexpected journey.")+"\n\nTHE CONFLICT:\n"+conflict+"\n\nTHE BIG TURN:\n"+turn+"\n\nENDING:\n"+end+"\n\nCINEMATIC DIRECTION:\nUse expressive character acting, natural movement, detailed environments, cinematic lighting, emotional close-ups, carefully paced camera movements and connected sound design. Maintain consistent character appearance in every scene.\n\nFINAL NOTE:\nBuild suspense gradually. Let actions and expressions tell the story. Make the ending emotionally satisfying and memorable.";
+ if(language==="Telugu")story="శీర్షిక: "+name+"\nజానర్: "+genre+"\nనిడివి: "+duration+"\n\nప్రారంభం:\n"+start+"\n\nకథా ఆలోచన:\n"+(idea||name+" చుట్టూ జరిగే ఒక ఆసక్తికరమైన ప్రయాణం.")+"\n\nసమస్య:\n"+conflict+"\n\nమలుపు:\n"+turn+"\n\nముగింపు:\n"+end+"\n\nసినిమాటిక్ సూచనలు:\nప్రతి సీన్‌లో పాత్రల రూపం ఒకేలా ఉంచాలి. సహజమైన కదలికలు, భావోద్వేగాలు, సినిమాటిక్ లైటింగ్, కెమెరా కదలికలు, సౌండ్ ఎఫెక్ట్స్ ఉపయోగించాలి.";
+ put("storyOutput",story);
+ document.getElementById("sceneStory").value=story;
+ document.getElementById("videoStory").value=story;
+ document.getElementById("projectName").value=name;
+ document.getElementById("projectStory").value=story;
 }
-
+function splitScenes(text){
+ return text.replace(/\n+/g," ").match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[text];
+}
+function makeScenes(){
+ var story=val("sceneStory");if(!story){alert("Paste a story first.");return}
+ var parts=splitScenes(story),camera=val("sceneCamera"),out="CINEMATIC SCENE BREAKDOWN\n\n";
+ var angles=["Wide Establishing Shot","Medium Tracking Shot","Close-Up","Low Angle Shot","Over The Shoulder Shot","Extreme Close-Up"];
+ for(var i=0;i<parts.length;i++){
+  out+="SCENE "+(i+1)+"\nAction: "+parts[i].trim()+"\nCamera: "+(camera==="Automatic Cinematic Variety"?angles[i%angles.length]:camera)+"\nVisual: Cinematic composition, detailed environment, natural character movement, expressive acting.\nLighting: Atmospheric cinematic lighting.\nSound: Scene-matched ambience and subtle sound effects.\nTransition: Smooth cinematic cut.\n\n";
+ }
+ put("sceneOutput",out);
+}
+function makeCharacter(){
+ var n=val("charName"),d=val("charDetails");if(!n||!d){alert("Enter character name and appearance.");return}
+ put("charOutput","CHARACTER MASTER PROMPT\n\nName: "+n+"\nAppearance: "+d+"\nStyle: "+val("charStyle")+"\n\nCONSISTENCY RULES:\nKeep exactly the same face, body proportions, colors, clothing, accessories, eye color and identifying features in every scene. Do not redesign or alter the character. Maintain consistent proportions and recognizable expressions from every camera angle.\n\nRENDERING:\nHigh-quality cinematic lighting, detailed textures, natural movement, believable expressions, polished composition and professional animation quality.");
+}
+function makeCinematic(){
+ var s=val("cinScene");if(!s){alert("Describe your scene first.");return}
+ put("cinOutput","CINEMATIC SCENE PROMPT\n\nScene: "+s+"\nCamera Angle: "+val("cinCamera")+"\nCamera Movement: "+val("cinMove")+"\nLighting: "+val("cinLight")+"\n\nVisual Direction: Carefully composed cinematic frame, realistic depth, detailed environment, natural character motion, strong visual storytelling, professional color grading and smooth camera movement.\n\nSound Direction: Layered environment ambience, scene-matched Foley and emotional background score.");
+}
+function makeSound(){
+ var s=val("soundScene");if(!s){alert("Describe the scene first.");return}
+ put("soundOutput","SOUND & EDITING PLAN\n\nScene: "+s+"\n\nAMBIENCE: Create a natural environmental background matching the location.\nFOLEY: Add detailed footsteps, clothing movement, object interaction and action sounds where appropriate.\nSFX: Use carefully timed effects to emphasize important visual moments.\nMUSIC: Begin with a subtle atmospheric score, build intensity during suspense and soften during emotional moments.\nEDITING: Use clean cuts for action, slower transitions for emotional moments and sound bridges between connected scenes.\nMIXING: Keep dialogue clear, music balanced and sound effects synchronized with the action.");
+}
+function makeVideoPlan(){
+ var s=val("videoStory");if(!s){alert("Paste a story first.");return}
+ var parts=splitScenes(s),out="AUTOMATIC VIDEO PRODUCTION PLAN\n\nFormat: "+val("videoRatio")+"\nCamera Direction: "+val("videoCamera")+"\n\n";
+ for(var i=0;i<parts.length;i++){
+  out+="SCENE "+(i+1)+": "+parts[i].trim()+"\nVisual: Cinematic scene with consistent characters and environment.\nCamera: "+val("videoCamera")+", varied shot sizes and natural movement.\nAudio: Synchronized ambience, Foley and emotional music.\nEditing: Maintain story continuity and smooth transitions.\n\n";
+ }
+ out+="FINAL POST-PRODUCTION\nApply consistent color grading, balanced sound mix, clean transitions and export in "+val("videoRatio")+" format.";
+ put("videoOutput",out);
+}
+function makeFullPrompt(){
+ var n=val("projectName"),s=val("projectStory");if(!n||!s){alert("Enter project name and story.");return}
+ put("fullOutput","CODD FRAME — COMPLETE VIDEO PRODUCTION PROMPT\n\nPROJECT: "+n+"\nVISUAL STYLE: "+val("projectStyle")+"\n\nSTORY:\n"+s+"\n\nCHARACTER CONSISTENCY:\nKeep every character visually identical across all scenes. Preserve facial features, body proportions, costume, colors and accessories.\n\nSCENE DIRECTION:\nBreak the story into clear cinematic scenes. Every scene must continue naturally from the previous scene. Use appropriate wide shots, medium shots, close-ups and point-of-view shots.\n\nCAMERA:\nUse motivated camera movement, smooth tracking, controlled push-ins, cinematic framing and clear visual composition.\n\nLIGHTING & COLOR:\nUse physically believable lighting, atmospheric depth, detailed textures and consistent cinematic color grading.\n\nSOUND DESIGN:\nSynchronize dialogue, ambience, Foley, action sound effects and emotional background music with the events on screen.\n\nEDITING:\nMaintain pacing, continuity, visual clarity and emotional impact. Avoid random transitions and disconnected shots.\n\nQUALITY:\nHigh-quality cinematic production, natural movement, expressive acting, polished visuals and professional sound design.\n\nIMPORTANT:\nDo not change character designs between scenes. Avoid artificial-looking motion, inconsistent environments and unrelated visual details.");
+}
+document.querySelectorAll("details.tool").forEach(function(item){
+ item.addEventListener("toggle",function(){
+  if(item.open){
+   document.querySelectorAll("details.tool").forEach(function(other){
+    if(other!==item)other.open=false;
+   });
+  }
+ });
+});
 </script>
 </body>
 </html>
