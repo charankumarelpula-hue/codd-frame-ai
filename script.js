@@ -570,8 +570,8 @@ function vcRenderSceneList(){
  var soundChoices=["Auto story-matched sound","Forest / nature ambience","Village / street ambience","Rain / wind ambience","Footsteps / movement Foley","Action / impact effects","Suspense drone / tension","Emotional piano / strings","Dialogue / room tone","Discovery / reveal accent","Water / river ambience","Silence / dramatic pause"];
  function addSelect(parent,label,choices,current,onchange){
   var wrap=document.createElement("label");wrap.className="vc-manual-field";wrap.textContent=label;
-  var select=document.createElement("select");choices.forEach(function(choice){var opt=document.createElement("option");opt.value=choice;opt.textContent=choice;select.appendChild(opt);});
-  select.value=current;select.onchange=function(){onchange(select.value);};wrap.appendChild(select);parent.appendChild(wrap);
+  var select=document.createElement("select");if(current&&choices.indexOf(current)<0){var currentOpt=document.createElement("option");currentOpt.value=current;currentOpt.textContent=current;select.appendChild(currentOpt);}choices.forEach(function(choice){var opt=document.createElement("option");opt.value=choice;opt.textContent=choice;select.appendChild(opt);});
+  select.value=current;select.onchange=function(){onchange(select.value);vcRenderSceneList();};wrap.appendChild(select);parent.appendChild(wrap);
  }
  vcScenes.forEach(function(scene,index){
   var row=document.createElement("div");row.className="vc-scene-row vc-scene-editor";
