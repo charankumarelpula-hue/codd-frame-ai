@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#f5f7ff">
 <title>CODD FRAME AI Studio</title>
 
-<link rel="stylesheet" href="style.css?v=14">
+<link rel="stylesheet" href="style.css?v=15">
 
 
 <style id="codd-frame-light-theme">
@@ -66,18 +66,40 @@ footer{color:#9298a6!important}
 
 <aside class="studio-sidebar" aria-label="Studio navigation"><div class="sidebar-label">WORKSPACE</div><a class="sidebar-link active" href="#home" onclick="studioGoHome(event)">⌂ <span>Home</span></a><a class="sidebar-link" href="#create" onclick="studioOpenVideo(event)">✦ <span>AI Video Creator</span></a><div class="sidebar-label sidebar-tools-label">YOUR TOOLS</div><div id="sidebarTools"></div><div class="sidebar-bottom"><span class="sidebar-dot"></span> CODD FRAME STUDIO <small>CREATOR WORKSPACE</small></div></aside>
 <div class="container" id="home">
- <section class="welcome" id="create" style="min-height:0!important;height:auto!important;padding:24px 30px 42px!important;margin:0 0 20px!important;background:linear-gradient(110deg,#ffffff 0%,#faf9ff 65%,#f1efff 100%)!important;color:#25283a!important;border:1px solid #e6e3f1!important;border-radius:10px!important;box-shadow:0 5px 16px rgba(40,43,75,.05)!important;">
-  <div class="hero-copy"><div class="eyebrow"><span></span> YOUR IDEAS, DIRECTED</div>
-   <h1 style="font-size:clamp(28px,3vw,40px)!important;line-height:1.08!important;letter-spacing:-1.2px!important;color:#25283a!important;margin:5px 0 8px!important;">From first idea<br><em style="color:#8172d6!important;">to final frame.</em></h1>
-   <p style="font-size:12px!important;line-height:1.6!important;color:#73798b!important;max-width:470px!important;margin:0!important;">A creative production workspace for building stories, shaping characters and planning every cinematic detail.</p>
-   <div class="hero-tags" style="margin-top:13px!important;gap:7px!important;"><span style="background:#fff!important;color:#68617f!important;border:1px solid #e5e2f1!important;padding:5px 8px!important;">STORY DEVELOPMENT</span><span style="background:#fff!important;color:#68617f!important;border:1px solid #e5e2f1!important;padding:5px 8px!important;">VISUAL DIRECTION</span><span style="background:#fff!important;color:#68617f!important;border:1px solid #e5e2f1!important;padding:5px 8px!important;">SOUND & EDITING</span></div>
+ <section class="cf-home-chat" id="cfHomeChat">
+  <div class="cf-home-greeting">
+   <div class="cf-home-mark">CF</div>
+   <div class="cf-home-eyebrow">CODD FRAME · AI CREATIVE STUDIO</div>
+   <h1>What can I help you create?</h1>
+   <p>Ask anything about stories, animation, characters, cinematic shots or video production.</p>
   </div>
-  <div class="hero-art" aria-hidden="true" style="width:180px!important;height:150px!important;right:5%!important;opacity:.48!important;"><div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div><div class="hero-core" style="width:76px!important;height:76px!important;background:#f0edff!important;color:#51459a!important;border:1px solid #d3ccf3!important;box-shadow:none!important;font-size:23px!important;">CF<span style="color:#8a7acb!important;">STUDIO</span></div><div class="hero-cross cross-one"></div><div class="hero-cross cross-two"></div></div>
-  <div class="hero-foot" style="padding:8px 30px!important;border-color:#e8e5f0!important;color:#9296a4!important;"><span>CODD FRAME / CREATIVE DIVISION</span><span>01 — 09 &nbsp; CREATIVE TOOLS</span></div>
+  <div class="cf-home-composer">
+   <textarea id="cfChatInput" rows="3" placeholder="Message CODD FRAME..."></textarea>
+   <div class="cf-composer-bottom">
+    <div class="cf-composer-controls">
+     <select id="cfChatLanguage" aria-label="Response language"><option>English</option><option>Telugu</option><option>Telugu + English</option></select>
+     <select id="cfChatTask" aria-label="Creative task"><option>General creative assistant</option><option>Write a complete story</option><option>Break story into scenes</option><option>Create video generation prompts</option><option>Camera angles and movement</option><option>Sound and editing plan</option><option>Character consistency guide</option></select>
+    </div>
+    <button type="button" id="cfChatSend" onclick="cfSendChat()" aria-label="Send message">↑</button>
+   </div>
+  </div>
+  <div id="cfChatStatus" class="cf-home-response" aria-live="polite">Hi! Tell me what you want to create for CODD FRAME.</div>
+  <details class="cf-home-connect">
+   <summary>Connect AI services <span>ONE-TIME SETUP</span></summary>
+   <div class="cf-chat-connect">
+    <p>Enter the Cloudflare Worker URL and App Access Token once. OpenAI API key must be stored securely in Cloudflare as OPENAI_API_KEY.</p>
+    <label>Cloudflare Worker URL</label><input id="cfChatBackend" type="url" placeholder="https://your-worker.workers.dev">
+    <label>App Access Token</label><input id="cfChatToken" type="password" placeholder="Your APP_TOKEN">
+    <p>ChatGPT API usage has separate billing from a ChatGPT subscription.</p>
+   </div>
+  </details>
+  <div class="cf-home-suggestions">
+   <button type="button" onclick="cfUseSuggestion('Write a 60-second emotional 3D animated short film story.')">✧ Write a story</button>
+   <button type="button" onclick="cfUseSuggestion('Break my story into cinematic scenes with camera angles.')">▤ Create scenes</button>
+   <button type="button" onclick="cfUseSuggestion('Create a consistent character design prompt for my animation.')">♟ Design a character</button>
+   <button type="button" onclick="cfUseSuggestion('Create a complete video prompt with camera and sound directions.')">▶ Video prompt</button>
+  </div>
  </section>
-
- <div class="dashboard-heading"><div><div class="section-label">THE CREATIVE SUITE</div><h2>Choose your workspace</h2></div><div class="dashboard-note">NINE TOOLS. ONE CREATIVE FLOW.</div></div>
- <div id="toolDashboard" aria-label="Creative tools"></div>
  <button id="backToDashboard" type="button">← BACK TO ALL TOOLS</button>
  <h2 id="workspaceHeading"></h2>
 
@@ -350,39 +372,19 @@ footer{color:#9298a6!important}
  <details class="tool">
   <summary>
    <div class="tool-icon">✧</div>
-   <div><div class="tool-title">09 · ChatGPT Creative Assistant</div><div class="tool-sub">Ask ChatGPT to develop stories, scenes, prompts and production ideas</div></div>
+   <div><div class="tool-title">09 · ChatGPT Creative Assistant</div><div class="tool-sub">Open the full ChatGPT-style assistant on the Home page</div></div>
    <div class="arrow">⌄</div>
   </summary>
   <div class="content">
-   <div class="vc-workspace-intro">
-    <div class="vc-kicker">CHATGPT · CREATIVE ASSISTANT</div>
-    <h2>Build your next story with AI.</h2>
-    <p>Brainstorm, rewrite, plan scenes, improve character consistency and create cinematic prompts.</p>
-   </div>
-   <div class="cf-chat-panel">
-    <label>YOUR MESSAGE</label>
-    <textarea id="cfChatInput" rows="5" placeholder="Example: Write a 60-second emotional 3D animation story about a little jackal..."></textarea>
-    <div class="row">
-     <div><label>RESPONSE LANGUAGE</label><select id="cfChatLanguage"><option>English</option><option>Telugu</option><option>Telugu + English</option></select></div>
-     <div><label>CREATIVE TASK</label><select id="cfChatTask"><option>General creative assistant</option><option>Write a complete story</option><option>Break story into scenes</option><option>Create video generation prompts</option><option>Camera angles and movement</option><option>Sound and editing plan</option><option>Character consistency guide</option></select></div>
-    </div>
-    <button type="button" id="cfChatSend" onclick="cfSendChat()">ASK CHATGPT</button>
-    <div id="cfChatStatus" class="output" aria-live="polite">Connect the secure AI backend below to start chatting.</div>
-    <div class="cf-chat-connect">
-     <strong>ONE-TIME CONNECTION</strong>
-     <p>Use the same Cloudflare Worker URL and App Access Token used by the Video Creator.</p>
-     <label>Cloudflare Worker URL</label><input id="cfChatBackend" type="url" placeholder="https://your-worker.workers.dev">
-     <label>App Access Token</label><input id="cfChatToken" type="password" placeholder="Your APP_TOKEN">
-     <p>ChatGPT API access needs an OpenAI API key stored as the Cloudflare Worker secret OPENAI_API_KEY. ChatGPT subscriptions do not include API credits.</p>
-    </div>
-   </div>
+   <p>ChatGPT is available directly on your Home page, just like a conversational AI workspace.</p>
+   <button type="button" onclick="studioGoHome()">OPEN HOME CHAT</button>
   </div>
  </details>
 
  <footer>CODD FRAME AI STUDIO · CREATIVE PRODUCTION WORKSPACE</footer>
 </div>
 
-<script src="script.js?v=9" defer></script>
+<script src="script.js?v=10" defer></script>
 
 </body>
 </html>
