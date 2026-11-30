@@ -1,7 +1,8 @@
-// CODD FRAME secure AI video proxy for Cloudflare Workers
-// Set these Worker secrets/variables in Cloudflare:
-// FAL_KEY = your fal API key (secret)
-// APP_TOKEN = a long random app access token (secret)
+// CODD FRAME secure Cloudflare Worker: AI video + ChatGPT assistant
+// Secrets required:
+// APP_TOKEN = shared website access token
+// FAL_KEY = fal API key (video generation)
+// OPENAI_API_KEY = OpenAI API key (ChatGPT assistant)
 // ALLOWED_ORIGIN = https://charankumarelpula-hue.github.io
 
 const MODEL = "fal-ai/wan/v2.7/text-to-video";
@@ -10,9 +11,8 @@ const FAL_BASE = "https://queue.fal.run/" + MODEL;
 function corsHeaders(request, env) {
   const origin = request.headers.get("Origin") || "";
   const allowed = env.ALLOWED_ORIGIN || "https://charankumarelpula-hue.github.io";
-  const allowOrigin = origin === allowed ? origin : allowed;
   return {
-    "Access-Control-Allow-Origin": allowOrigin,
+    "Access-Control-Allow-Origin": origin === allowed ? origin : allowed,
     "Access-Control-Allow-Methods": "GET,POST,OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type,X-App-Token",
     "Access-Control-Max-Age": "86400",
@@ -25,15 +25,59 @@ function json(data, status, headers) {
     headers: Object.assign({ "Content-Type": "application/json; charset=utf-8" }, headers || {})
   });
 }
+async function readJson(response) {
+  return response.json().catch(() => ({}));
+}
+function extractOutputText(data) {
+  if (typeof data.output_text === "string") return data.output_text;
+  const parts = [];
+  for (const item of (data.output || [])) {
+    if (item.type === "message") {
+      for (const content of (item.content || [])) {
+        if (content.type === "output_text" && content.text) parts.push(content.text);
+      }
+    }
+  }
+  return parts.join("\n").trim();
+}
+
 export default {
   async fetch(request, env) {
     const cors = corsHeaders(request, env);
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
     const url = new URL(request.url);
-    if (url.pathname === "/health") return json({ ok: true, service: "CODD FRAME AI video backend" }, 200, cors);
-    if (!env.FAL_KEY || !env.APP_TOKEN) return json({ error: "Worker setup incomplete. Add FAL_KEY and APP_TOKEN secrets." }, 503, cors);
+    if (url.pathname === "/health") return json({ ok: true, service: "CODD FRAME AI backend" }, 200, cors);
+    if (!env.APP_TOKEN) return json({ error: "Worker setup incomplete: add APP_TOKEN secret." }, 503, cors);
     if (request.headers.get("X-App-Token") !== env.APP_TOKEN) return json({ error: "Invalid App Access Token." }, 401, cors);
+
     try {
+      if (url.pathname === "/api/chat" && request.method === "POST") {
+        if (!env.OPENAI_API_KEY) return json({ error: "ChatGPT is not connected yet. Add OPENAI_API_KEY as a Cloudflare Worker secret." }, 503, cors);
+        const body = await request.json();
+        const message = String(body.message || "").trim();
+        if (!message || message.length > 12000) return json({ error: "Message must contain 1–12000 characters." }, 400, cors);
+        const language = String(body.language || "English").slice(0, 40);
+        const task = String(body.task || "General creative assistant").slice(0, 100);
+        const response = await fetch("https://api.openai.com/v1/responses", {
+          method: "POST",
+          headers: { "Authorization": "Bearer " + env.OPENAI_API_KEY, "Content-Type": "application/json" },
+          body: JSON.stringify({
+            model: "gpt-6.1-terra",
+            instructions: "You are the CODD FRAME creative production assistant. Help with storytelling, scene breakdowns, character continuity, cinematic camera direction, sound design and video-generation prompts. Task requested: " + task + ". Reply in " + language + ". Be practical and concise. Do not claim to generate video files.",
+            input: message,
+            max_output_tokens: 1400
+          })
+        });
+        const data = await readJson(response);
+        if (!response.ok) return json({ error: data.error && data.error.message ? data.error.message : "OpenAI API request failed (" + response.status + ")." }, response.status, cors);
+        const reply = extractOutputText(data);
+        return json({ reply: reply || "The model returned no text. Please try again." }, 200, cors);
+      }
+
+      if (url.pathname.startsWith("/api/") && !env.FAL_KEY) {
+        return json({ error: "Video generation is not connected yet. Add FAL_KEY as a Cloudflare Worker secret." }, 503, cors);
+      }
+
       if (url.pathname === "/api/generate" && request.method === "POST") {
         const body = await request.json();
         const prompt = String(body.prompt || "").trim();
@@ -46,32 +90,29 @@ export default {
           method: "POST",
           headers: { "Authorization": "Key " + env.FAL_KEY, "Content-Type": "application/json" },
           body: JSON.stringify({
-            prompt,
-            duration,
-            resolution,
-            aspect_ratio,
-            enable_prompt_expansion: true,
-            enable_safety_checker: true
+            prompt, duration, resolution, aspect_ratio,
+            enable_prompt_expansion: true, enable_safety_checker: true
           })
         });
-        const data = await response.json();
-        return json(data, response.status, cors);
+        return json(await readJson(response), response.status, cors);
       }
+
       if (url.pathname === "/api/status" && request.method === "GET") {
         const id = url.searchParams.get("request_id") || "";
         if (!/^[a-zA-Z0-9-]{8,100}$/.test(id)) return json({ error: "Invalid request_id." }, 400, cors);
         const response = await fetch(FAL_BASE + "/requests/" + encodeURIComponent(id) + "/status", {
           headers: { "Authorization": "Key " + env.FAL_KEY }
         });
-        return json(await response.json(), response.status, cors);
+        return json(await readJson(response), response.status, cors);
       }
+
       if (url.pathname === "/api/result" && request.method === "GET") {
         const id = url.searchParams.get("request_id") || "";
         if (!/^[a-zA-Z0-9-]{8,100}$/.test(id)) return json({ error: "Invalid request_id." }, 400, cors);
         const response = await fetch(FAL_BASE + "/requests/" + encodeURIComponent(id), {
           headers: { "Authorization": "Key " + env.FAL_KEY }
         });
-        return json(await response.json(), response.status, cors);
+        return json(await readJson(response), response.status, cors);
       }
       return json({ error: "Not found." }, 404, cors);
     } catch (error) {
