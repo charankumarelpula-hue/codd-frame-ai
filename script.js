@@ -671,7 +671,8 @@ async function vcExport(){
  var canvas=document.getElementById("vcPreview"),ctx=canvas.getContext("2d"),d=vcDimensions();
  canvas.width=d.w;canvas.height=d.h;
  if(!canvas.captureStream||!window.MediaRecorder){vcSetStatus("This browser does not support video recording. Try a newer Chrome or Edge browser.");return;}
- var stream=canvas.captureStream(30),mime="video/webm;codecs=vp9";
+ var stream=canvas.captureStream(30),audioContext=null,audioDestination=null,mime="video/webm;codecs=vp9";
+ try{var AudioCtx=window.AudioContext||window.webkitAudioContext;if(AudioCtx){audioContext=new AudioCtx();audioDestination=audioContext.createMediaStreamDestination();vcScenes.forEach(function(scene){var el=scene.media&&scene.media.kind==="video"?scene.media.element:null;if(el&&!el.__vcAudioNode){el.__vcAudioNode=audioContext.createMediaElementSource(el);el.__vcAudioNode.connect(audioDestination);}if(el){el.muted=false;el.volume=1;}});audioContext.resume();audioDestination.stream.getAudioTracks().forEach(function(track){stream.addTrack(track);});}}catch(audioError){vcSetStatus("Video export starting; browser audio mixing is unavailable, so generated clip audio may be absent.");}
  if(!MediaRecorder.isTypeSupported(mime))mime="video/webm;codecs=vp8";
  if(!MediaRecorder.isTypeSupported(mime))mime="video/webm";
  var chunks=[],recorder;
@@ -682,9 +683,75 @@ async function vcExport(){
  recorder.start(1000);
  vcSetStatus("Exporting "+d.w+" × "+d.h+" video. Keep this tab open until export finishes.");
  try{await vcPlaySequence(ctx,canvas);}catch(e){vcSetStatus("Export stopped: "+e.message);}
- recorder.stop();await done;stream.getTracks().forEach(function(t){t.stop();});
+ recorder.stop();await done;stream.getTracks().forEach(function(t){t.stop();});if(audioContext){audioContext.close().catch(function(){});}
  var blob=new Blob(chunks,{type:"video/webm"}),url=URL.createObjectURL(blob),link=document.getElementById("vcDownload");
  if(link.href)URL.revokeObjectURL(link.href);
  link.href=url;link.download="codd-frame-"+(d.w>=3000?"4k":d.w>=1900?"1080p":"720p")+"-"+Date.now()+".webm";link.style.display="inline-block";
  vcSetStatus("Export complete: "+d.w+" × "+d.h+" WebM video. Use DOWNLOAD EXPORTED VIDEO below. Video/audio soundtrack is not generated; add voice and music in a separate editing step.");
+}
+
+
+async function vcAiRequest(path,options){
+ var base=document.getElementById("vcBackend").value.trim().replace(/\/$/,"");
+ var token=document.getElementById("vcAppToken").value.trim();
+ if(!base||!token)throw new Error("Enter the Cloudflare Worker URL and App Access Token first.");
+ var response=await fetch(base+path,Object.assign({headers:{"Content-Type":"application/json","X-App-Token":token}},options||{}));
+ var data=await response.json().catch(function(){return {};});
+ if(!response.ok)throw new Error(data.error||data.message||("Backend error "+response.status));
+ return data;
+}
+function vcAiPrompt(scene,index){
+ var style=document.getElementById("vcAiStyle").value.trim();
+ var camera=scene.cameraChoice||scene.direction.shot;
+ var movement=scene.movementChoice||scene.direction.movement;
+ var sound=scene.soundChoice&&scene.soundChoice!=="Auto story-matched sound"?scene.soundChoice:scene.direction.sound;
+ return (style+"\n\nCreate scene "+(index+1)+" of a continuous story. Visual action: "+scene.text+
+ "\nCamera angle: "+camera+". Camera movement: "+movement+". Lighting: "+scene.direction.lighting+
+ ".\nAudio direction: "+sound+". Generate matching natural sound effects and atmospheric background music where supported."+
+ "\nCinematic composition, coherent motion, clear subject, consistent character design, no captions, no written text, no logos.").slice(0,4900);
+}
+function vcShowAiResult(scene,index,url){
+ scene.media={kind:"video",name:"AI GENERATED SCENE "+(index+1),element:null,url:url};
+ var video=document.createElement("video");video.crossOrigin="anonymous";video.preload="metadata";video.controls=true;video.playsInline=true;video.src=url;
+ scene.media.element=video;scene.duration=5;
+ video.onloadedmetadata=function(){scene.duration=Math.max(2,Math.min(15,video.duration||5));};
+ var box=document.getElementById("vcAiResults");var card=document.createElement("div");card.className="vc-ai-result";
+ var title=document.createElement("strong");title.textContent="SCENE "+(index+1)+" — AI VIDEO READY";
+ var link=document.createElement("a");link.href=url;link.target="_blank";link.rel="noopener";link.textContent="OPEN / DOWNLOAD SCENE "+(index+1);
+ card.appendChild(title);card.appendChild(video);card.appendChild(link);box.appendChild(card);
+}
+async function vcGenerateAI(){
+ if(!vcScenes.length){vcSetStatus("First paste your story and click BUILD SCENES FROM STORY.");return;}
+ var button=document.getElementById("vcAiGenerateBtn");button.disabled=true;
+ var results=document.getElementById("vcAiResults");results.innerHTML="";
+ var duration=parseInt(document.getElementById("vcAiDuration").value,10);
+ var resolution=document.getElementById("vcAiResolution").value;
+ var ratio=document.getElementById("vcRatio").value;
+ try{
+  for(var i=0;i<vcScenes.length;i++){
+   var scene=vcScenes[i];
+   vcSetStatus("Submitting AI video request for scene "+(i+1)+" of "+vcScenes.length+"…");
+   var job=await vcAiRequest("/api/generate",{method:"POST",body:JSON.stringify({prompt:vcAiPrompt(scene,i),duration:duration,resolution:resolution,aspect_ratio:ratio})});
+   if(!job.request_id)throw new Error("Backend did not return a video request ID.");
+   var status=null,tries=0;
+   while(tries<180){
+    await vcWait(5000);tries++;
+    status=await vcAiRequest("/api/status?request_id="+encodeURIComponent(job.request_id),{method:"GET"});
+    if(status.status==="COMPLETED")break;
+    vcSetStatus("Generating scene "+(i+1)+"/"+vcScenes.length+" · "+(status.status||"IN QUEUE")+" · please keep this page open.");
+   }
+   if(!status||status.status!=="COMPLETED")throw new Error("Scene "+(i+1)+" is taking too long. Try again later.");
+   if(status.error)throw new Error("Scene "+(i+1)+" failed: "+status.error);
+   var result=await vcAiRequest("/api/result?request_id="+encodeURIComponent(job.request_id),{method:"GET"});
+   var url=result.video&&result.video.url;
+   if(!url)throw new Error("Scene "+(i+1)+" completed but the video URL was missing.");
+   vcShowAiResult(scene,i,url);
+   vcRenderSceneList();
+   vcSetStatus("Scene "+(i+1)+" of "+vcScenes.length+" generated successfully.");
+  }
+  if(vcScenes.length)vcDrawScene(vcScenes[0],0);
+  vcSetStatus("All "+vcScenes.length+" AI scene clips are ready. Play or download each clip below. Use EXPORT VIDEO to assemble a visual sequence; 4K export is an upscale from the generated 720p/1080p clips.");
+ }catch(error){
+  vcSetStatus("AI generation stopped: "+error.message);
+ }finally{button.disabled=false;}
 }
