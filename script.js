@@ -565,14 +565,32 @@ function vcRenderSceneList(){
  if(!vcScenes.length){box.textContent="No scenes yet.";return;}
  box.innerHTML="";
  var manual=document.getElementById("vcMode").value==="manual";
+ var cameraChoices=["Wide establishing shot","Extreme wide shot","Medium shot","Close-up","Extreme close-up","Over-the-shoulder shot","POV shot","Low-angle shot","High-angle shot","Bird's-eye view","Dutch angle","Tracking action shot","Reveal shot"];
+ var moveChoices=["Static tripod","Slow push-in","Pull-back / dolly-out","Pan left","Pan right","Tilt up","Tilt down","Tracking follow","Orbit / 360 move","Handheld camera","Crane / aerial move","Whip pan"];
+ var soundChoices=["Auto story-matched sound","Forest / nature ambience","Village / street ambience","Rain / wind ambience","Footsteps / movement Foley","Action / impact effects","Suspense drone / tension","Emotional piano / strings","Dialogue / room tone","Discovery / reveal accent","Water / river ambience","Silence / dramatic pause"];
+ function addSelect(parent,label,choices,current,onchange){
+  var wrap=document.createElement("label");wrap.className="vc-manual-field";wrap.textContent=label;
+  var select=document.createElement("select");choices.forEach(function(choice){var opt=document.createElement("option");opt.value=choice;opt.textContent=choice;select.appendChild(opt);});
+  select.value=current;select.onchange=function(){onchange(select.value);};wrap.appendChild(select);parent.appendChild(wrap);
+ }
  vcScenes.forEach(function(scene,index){
   var row=document.createElement("div");row.className="vc-scene-row vc-scene-editor";
   var info=document.createElement("div");info.className="vc-scene-info";
   var title=document.createElement("strong");title.textContent="SCENE "+(index+1)+(scene.media?" · "+scene.media.name:" · MEDIA NOT ASSIGNED");
   var desc=document.createElement("textarea");desc.className="vc-scene-edit";desc.value=scene.text;desc.setAttribute("aria-label","Edit scene "+(index+1)+" story action");desc.disabled=!manual;
-  desc.onchange=function(){scene.text=desc.value;scene.direction=vcSceneDirection(scene.text,index);vcRenderSceneList();vcDrawScene(vcScenes[0],0);};
-  var direction=document.createElement("span");direction.className="vc-scene-direction";direction.textContent="STORY BEAT: "+scene.direction.beat+" | CAMERA: "+scene.direction.shot+" | MOVEMENT: "+scene.direction.movement+" | LIGHT: "+scene.direction.lighting+" | SOUND: "+scene.direction.sound;
-  info.appendChild(title);info.appendChild(desc);info.appendChild(direction);row.appendChild(info);
+  desc.onchange=function(){scene.text=desc.value;scene.direction=vcSceneDirection(scene.text,index);if(scene.soundChoice&&scene.soundChoice!=="Auto story-matched sound"){}else scene.soundChoice="Auto story-matched sound";vcRenderSceneList();vcDrawScene(vcScenes[0],0);};
+  info.appendChild(title);info.appendChild(desc);
+  if(manual){
+   var fields=document.createElement("div");fields.className="vc-manual-grid";
+   addSelect(fields,"CAMERA ANGLE",cameraChoices,scene.cameraChoice||scene.direction.shot,function(v){scene.cameraChoice=v;});
+   addSelect(fields,"CAMERA MOVEMENT",moveChoices,scene.movementChoice||scene.direction.movement,function(v){scene.movementChoice=v;});
+   addSelect(fields,"SOUND / MUSIC",soundChoices,scene.soundChoice||"Auto story-matched sound",function(v){scene.soundChoice=v;});
+   info.appendChild(fields);
+  }
+  var direction=document.createElement("span");direction.className="vc-scene-direction";
+  var selectedSound=scene.soundChoice&&scene.soundChoice!=="Auto story-matched sound"?scene.soundChoice:scene.direction.sound;
+  direction.textContent="STORY BEAT: "+scene.direction.beat+" | CAMERA: "+(scene.cameraChoice||scene.direction.shot)+" | MOVEMENT: "+(scene.movementChoice||scene.direction.movement)+" | LIGHT: "+scene.direction.lighting+" | SOUND: "+selectedSound;
+  info.appendChild(direction);row.appendChild(info);
   if(manual){
    var controls=document.createElement("div");controls.className="vc-scene-controls";
    var up=document.createElement("button");up.type="button";up.className="secondary";up.textContent="↑";up.disabled=index===0;up.onclick=function(){vcMoveScene(index,-1);};
