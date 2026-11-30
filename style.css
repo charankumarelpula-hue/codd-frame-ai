@@ -219,3 +219,31 @@ footer{color:#666a78}
 
 
 /* Light studio theme is enforced in index.html to avoid stale cascade overrides. */
+
+
+/* CODD FRAME refreshed identity: custom CF monogram + individual tool icon colours */
+.brand-mark-new{position:relative!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:0!important;overflow:visible!important;width:43px!important;height:43px!important;border-radius:12px!important;background:linear-gradient(145deg,#292445,#6252a8)!important;color:#fff!important;border:1px solid #d9d2ff!important;box-shadow:0 5px 14px rgba(89,72,160,.18)!important;font-size:0!important}
+.brand-mark-new .brand-c{font-size:20px!important;font-weight:900!important;letter-spacing:-2px!important;color:#fff!important;transform:translateX(1px)}
+.brand-mark-new .brand-f{font-size:20px!important;font-weight:900!important;letter-spacing:-2px!important;color:#c9bcff!important;transform:translateX(-1px) translateY(3px)}
+.brand-mark-new i{position:absolute!important;right:-4px!important;bottom:-4px!important;width:13px!important;height:13px!important;border-radius:4px!important;background:#b6eadb!important;border:2px solid #fff!important}
+#toolDashboard .tool-icon{width:44px!important;height:44px!important;border-radius:12px!important;font-size:21px!important;display:grid!important;place-items:center!important;transition:transform .18s ease,box-shadow .18s ease!important;border:1px solid transparent!important}
+#toolDashboard .tool-card:hover .tool-icon{transform:translateY(-2px) scale(1.05)!important}
+.tool-icon-story{background:#fff4e8!important;color:#d8873f!important;border-color:#f6dfc8!important}
+.tool-icon-scenes{background:#eaf3ff!important;color:#4e82c8!important;border-color:#d6e6fb!important}
+.tool-icon-character{background:#f4edff!important;color:#8961c8!important;border-color:#e5d8fa!important}
+.tool-icon-cinema{background:#e8f7f3!important;color:#319982!important;border-color:#d1eee5!important}
+.tool-icon-sound{background:#fff0f4!important;color:#d36d91!important;border-color:#f8dce6!important}
+.tool-icon-video{background:#edf0ff!important;color:#606fd0!important;border-color:#dce1ff!important}
+.tool-icon-prompt{background:#fff8df!important;color:#b18a2e!important;border-color:#f2e8bf!important}
+.tool-icon-export{background:#eaf7ed!important;color:#4c9b63!important;border-color:#d5eddb!important}
+details.tool>summary .tool-icon{width:44px!important;height:44px!important;border-radius:12px!important}
+.sidebar-tool-link{position:relative}
+.sidebar-tool-link:before{content:"";display:inline-block;flex:0 0 7px;width:7px;height:7px;border-radius:3px;background:#a89be8;margin-right:2px}
+.sidebar-tool-link:nth-child(2):before{background:#e6a66c}
+.sidebar-tool-link:nth-child(3):before{background:#75a8df}
+.sidebar-tool-link:nth-child(4):before{background:#aa87dc}
+.sidebar-tool-link:nth-child(5):before{background:#70b9a8}
+.sidebar-tool-link:nth-child(6):before{background:#d98aa5}
+.sidebar-tool-link:nth-child(7):before{background:#8793dc}
+.sidebar-tool-link:nth-child(8):before{background:#d2b65e}
+.sidebar-tool-link:nth-child(9):before{background:#77b987}
