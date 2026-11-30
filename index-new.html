@@ -28,6 +28,27 @@ button:hover{background:#3b82f6}
 </header>
 <main>
   <div class="box">
+<h2>🎥 INTELLIGENT SCENE GENERATOR</h2>
+
+<label>Complete Story</label>
+<textarea id="smartStory" placeholder="Paste your complete story here..."></textarea>
+
+<label>Character Master Description</label>
+<textarea id="smartCharacter" placeholder="Paste the exact character appearance here..."></textarea>
+
+<label>Scene Duration</label>
+<select id="smartSceneDuration">
+<option value="5">5 Seconds</option>
+<option value="10" selected>10 Seconds</option>
+<option value="15">15 Seconds</option>
+</select>
+
+<button onclick="generateSmartScenes()">GENERATE SCENE PROMPTS</button>
+<button onclick="copySmartScenes()">COPY ALL SCENES</button>
+
+<div class="output" id="smartSceneOutput">Your scene-by-scene prompts will appear here.</div>
+</div>
+  <div class="box">
 <h2>🎬 AUTOMATIC STORY TO VIDEO</h2>
 
 <label>Story Idea</label>
