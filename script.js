@@ -463,7 +463,22 @@ document.querySelectorAll("details.tool").forEach(function(item){
   card.type="button";
   card.className="tool-card";
   card.innerHTML='<span class="tool-icon"></span><span class="tool-title"></span><span class="tool-sub"></span><span class="card-open">OPEN STUDIO →</span>';
-  card.querySelector(".tool-icon").textContent=icon?icon.textContent:"✦";
+  var toolIcons=[
+   {symbol:"✧",name:"story",label:"Story spark"},
+   {symbol:"▤",name:"scenes",label:"Scene script"},
+   {symbol:"♟",name:"character",label:"Character"},
+   {symbol:"◉",name:"cinema",label:"Cinematic frame"},
+   {symbol:"♫",name:"sound",label:"Sound"},
+   {symbol:"▶",name:"video",label:"Video"},
+   {symbol:"✦",name:"prompt",label:"Production prompt"},
+   {symbol:"▣",name:"export",label:"Video export"}
+  ];
+  var iconData=toolIcons[index]||{symbol:"✧",name:"creative"};
+  card.querySelector(".tool-icon").textContent=iconData.symbol;
+  card.querySelector(".tool-icon").classList.add("tool-icon-"+iconData.name);
+  card.querySelector(".tool-icon").setAttribute("aria-label",iconData.label);
+  if(icon){icon.textContent=iconData.symbol;icon.classList.add("tool-icon-"+iconData.name);}
+
   card.querySelector(".tool-title").textContent=title?title.textContent:"Creative Tool";
   card.querySelector(".tool-sub").textContent=subtitle?subtitle.textContent:"Create your project";
   dashboard.appendChild(card);
