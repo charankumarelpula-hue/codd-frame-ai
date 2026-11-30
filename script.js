@@ -483,15 +483,7 @@ document.querySelectorAll("details.tool").forEach(function(item){
   card.querySelector(".tool-title").textContent=title?title.textContent:"Creative Tool";
   card.querySelector(".tool-sub").textContent=subtitle?subtitle.textContent:"Create your project";
   dashboard.appendChild(card);
-  if(sidebar){
-   var sideLink=document.createElement("button");
-   sideLink.type="button";
-   sideLink.className="sidebar-tool-link";
-   var cleanToolTitle=title?title.textContent.replace(/^\s*\d{1,2}\s*(?:[·.\-–—:]\s*)?/,"").trim():"Creative Tool";
-   sideLink.textContent=(index+1<10?"0":"")+(index+1)+"  "+cleanToolTitle;
-   sideLink.addEventListener("click",function(){card.click();document.querySelectorAll(".sidebar-link").forEach(function(x){x.classList.remove("active");});});
-   sidebar.appendChild(sideLink);
-  }
+
   tool.classList.add("workspace-hidden");
   tool.open=false;
   card.addEventListener("click",function(){
@@ -890,3 +882,21 @@ function cfSaveConnection(){
   if(status&&url&&token)status.textContent="Connection details loaded. Click SAVE CONNECTION to test the Worker.";
  }catch(e){}
 })();
+
+
+/* Static sidebar navigation: reliable even if dashboard cards are rebuilt */
+function studioOpenTool(index){
+ var cards=document.querySelectorAll("#toolDashboard .tool-card");
+ if(cards[index]){cards[index].click();return;}
+ var tools=document.querySelectorAll("details.tool");
+ if(!tools[index])return;
+ tools.forEach(function(tool){tool.classList.add("workspace-hidden");tool.open=false;});
+ tools[index].classList.remove("workspace-hidden");
+ tools[index].open=true;
+ var dashboard=document.getElementById("toolDashboard");if(dashboard)dashboard.style.display="none";
+ var back=document.getElementById("backToDashboard");if(back)back.style.display="inline-block";
+ var heading=document.getElementById("workspaceHeading");
+ if(heading){heading.textContent=tools[index].querySelector(".tool-title").textContent;heading.style.display="block";}
+ var homeChat=document.getElementById("cfHomeChat");if(homeChat)homeChat.style.display="none";
+ window.scrollTo(0,0);
+}
